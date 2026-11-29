@@ -91,6 +91,23 @@
   });
 
   /* ---------- certificates ---------- */
+  // Sertifikat sahifaning o'zida, katta ko'rinishda ochiladi (dialog.js yopish/ESC/fonni boshqaradi)
+  function openCert(src, alt, title, sub, o, from) {
+    var dlg = $("#certView"); if (!dlg || !window.ANIS.dialog) return;
+    dlg.querySelector(".dlg-title").textContent = title;
+    dlg.querySelector(".dlg-close").setAttribute("aria-label", t("close"));
+    var body = dlg.querySelector(".dlg-body"); body.textContent = "";
+    var big = el("img", { src: src, alt: alt, width: 1500, height: 2121, decoding: "async", title: t("cert.zoom") });
+    big.addEventListener("click", function () { big.classList.toggle("zoomed"); });
+    body.appendChild(big);
+    var foot = dlg.querySelector(".dlg-foot"); foot.textContent = "";
+    if (sub) foot.appendChild(el("span", { "class": "cv-sub", text: sub }));
+    var acts = el("span", { "class": "cert-links" });
+    if (safeUrl(o.verify)) acts.appendChild(el("a", { href: o.verify, target: "_blank", rel: "noopener", text: t("cert.verify") }));
+    if (o.pdf) acts.appendChild(el("a", { href: o.pdf, download: "", text: t("cert.download") }));
+    if (acts.children.length) foot.appendChild(acts);
+    window.ANIS.dialog.open(dlg, from);
+  }
   onRender(function () {
     var box = $("#certs"); if (!box) return;
     box.textContent = "";
@@ -100,10 +117,11 @@
       var size = o.size || [420, 594];
       var pic = el("img", { src: img, alt: alt, width: size[0], height: size[1], loading: "lazy", decoding: "async" });
       var links = [];
-      if (o.pdf) links.push(el("a", { href: o.pdf, target: "_blank", rel: "noopener", text: t("cert.open") }));
       if (safeUrl(o.verify)) links.push(el("a", { href: o.verify, target: "_blank", rel: "noopener", text: t("cert.verify") }));
+      var opener = el("button", { type: "button", "class": "cert-pic", "aria-haspopup": "dialog", "aria-controls": "certView", "aria-label": title + " — " + t("cert.open") }, [pic]);
+      opener.addEventListener("click", function () { openCert(o.large || img, alt, title, sub, o, opener); });
       return el("figure", { "class": "cert cert-img" }, [
-        o.pdf ? el("a", { "class": "cert-pic", href: o.pdf, target: "_blank", rel: "noopener", "aria-label": title + " — " + t("cert.open") }, [pic]) : pic,
+        opener,
         el("figcaption", null, [
           el("b", { text: title }), sub ? el("small", { text: sub }) : null,
           links.length ? el("span", { "class": "cert-links" }, links) : null
@@ -114,7 +132,7 @@
     if (c.halal && c.halal.image) {
       box.appendChild(card(c.halal.image, t("cert.halalAlt"), t("cert.halal"),
         [c.halal.issuer, c.halal.number ? "№ " + c.halal.number : "", L(c.halal.validUntil)].filter(Boolean).join(" · "),
-        { size: c.halal.imageSize, pdf: c.halal.pdf, verify: c.halal.verifyUrl }));
+        { size: c.halal.imageSize, large: c.halal.imageLarge, pdf: c.halal.pdf, verify: c.halal.verifyUrl }));
       count++;
     }
     var q = c.quality || {};

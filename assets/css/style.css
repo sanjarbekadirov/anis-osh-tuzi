@@ -395,3 +395,16 @@ form{position:relative}
 .cert-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:14px}
 .cert-links a{color:var(--magenta);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.cert-pic{transition:none}}
+button.cert-pic{all:unset;display:block;cursor:zoom-in;border-radius:4px;overflow:hidden;border:1px solid var(--line);transition:box-shadow .2s,transform .2s}
+button.cert-pic:focus-visible{outline:2px solid var(--magenta);outline-offset:3px}
+dialog.cert-view{width:min(820px,calc(100% - 32px))}
+.cert-view .dlg-body{padding:16px;background:var(--paper)}
+.cert-view .dlg-body img{width:100%;height:auto;border-radius:4px;box-shadow:0 10px 30px -18px rgba(0,0,0,.4)}
+.cert-view .dlg-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;font-size:14px}
+.cert-view .cv-sub{color:var(--muted)}
+.cert-view .cert-links{margin:0}
+@media (max-width:640px){dialog.cert-view{width:100%}}
+.cert-view .dlg-body{display:flex;justify-content:center;align-items:flex-start}
+.cert-view .dlg-body img{width:auto;max-width:100%;max-height:calc(min(90dvh,900px) - 180px);cursor:zoom-in}
+.cert-view .dlg-body img.zoomed{width:100%;max-height:none;cursor:zoom-out}
+@media (max-width:640px){.cert-view .dlg-body img{max-height:calc(92dvh - 170px)}}

@@ -67,7 +67,8 @@ window.SITE_CONFIG = {
       issuer: "UKcert",
       number: "UQ-2026102423",
       validUntil: { uz: "23.10.2029 gacha", ru: "до 23.10.2029" },
-      image: "img/halol-cert.webp",
+      image: "img/halol-sertifikat.webp",
+      imageLarge: "img/halol-sertifikat-katta.webp",
       imageSize: [840, 1188],
       pdf: "docs/anis-halol-sertifikati.pdf",
       verifyUrl: "https://www.ukcertifications.org.uk/verify"
