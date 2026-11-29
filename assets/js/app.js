@@ -224,21 +224,6 @@
     $("#legal").textContent = "© " + new Date().getFullYear() + " " + (lang === "ru" ? (co.legalNameRu || co.legalName) : co.legalName);
   });
 
-  /* ---------- salt calculator (1 kg guruch ≈ 25 g tuz; 1 osh qoshiq ≈ 18 g) ---------- */
-  (function () {
-    var r = $("#rice"), v = $("#riceV"), g = $("#saltG"), s = $("#saltS");
-    if (!r) return;
-    function spoons(x) { var h = Math.round(x * 2) / 2, w = Math.floor(h); return h < 0.5 ? "½" : (w ? w : "") + (h - w ? "½" : ""); }
-    function up() {
-      var kg = +r.value, gr = Math.round(kg * 25);
-      v.textContent = String(kg).replace(".", ",");
-      g.textContent = gr; s.textContent = spoons(gr / 18);
-      r.setAttribute("aria-valuetext", t("calc.aria", { kg: String(kg).replace(".", ","), g: gr }));
-    }
-    r.addEventListener("input", up);
-    onRender(up);
-  })();
-
   /* ---------- crystal canvas ---------- */
   (function () {
     var cv = $("#crystals"); if (!cv || !cv.getContext) return;

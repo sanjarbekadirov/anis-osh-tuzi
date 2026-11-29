@@ -118,24 +118,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .prod .pic img:hover,.prod.birinchi .pic img:hover{transform:rotate(0deg) scale(1.04)}
 @media (prefers-reduced-motion:reduce){.prod .pic img{transition:none}}
 
-/* ---------- Osh ---------- */
 .dark{background:var(--wine);color:#fff}
-.osh .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
-.osh figure{margin:0;position:relative}
-.osh figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:4px}
-.osh figure figcaption{position:absolute;right:-1px;bottom:24px;background:var(--magenta);color:#fff;padding:10px 16px;font:600 13px/1.2 var(--f-sans);letter-spacing:.04em}
-.osh .label{color:var(--blush)}
-.osh .h2{margin-top:16px}
-.osh .copy{color:rgba(255,255,255,.75);margin-top:20px;max-width:50ch}
-.calc{margin-top:36px;background:var(--wine-2);border-radius:4px;padding:28px;display:grid;gap:18px;border:1px solid rgba(255,255,255,.08)}
-.calc h3{font:600 18px/1.3 var(--f-sans)}
-.calc .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.calc label{font-size:15px;color:rgba(255,255,255,.8);min-width:120px}
-.calc input[type=range]{flex:1;min-width:160px;accent-color:var(--blush);height:28px}
-.calc .res{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
-.calc output{font:500 52px/1 var(--f-display);color:#fff;font-variant-numeric:tabular-nums}
-.calc .unit{font-size:15px;color:var(--blush)}
-.calc small{font-size:13px;color:rgba(255,255,255,.6)}
 
 /* ---------- Recipes ---------- */
 .recipes .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
@@ -243,7 +226,7 @@ form h3{font:500 28px/1.1 var(--f-display)}
 @media (max-width:860px){
   .sec{padding-block:72px}
   .products{padding-block:0 72px}
-  .hero .in,.process .in,.osh .in,.trust .in,.partner .in,.where-box{grid-template-columns:1fr;gap:40px}
+  .hero .in,.process .in,.trust .in,.partner .in,.where-box{grid-template-columns:1fr;gap:40px}
   .hero .in{padding-block:48px 64px}
   .hero-photo{justify-self:center;width:min(86%,380px)}
   .hero-photo .badge{left:-8px}
@@ -260,7 +243,6 @@ form h3{font:500 28px/1.1 var(--f-display)}
   .prod .txt{padding:26px}
   .steps li{grid-template-columns:56px minmax(0,1fr);gap:16px}
   .ico{width:56px;height:56px}.ico svg{width:24px;height:24px}
-  .calc{padding:20px}
   .certs{gap:12px}
 }
 
@@ -408,3 +390,4 @@ dialog.cert-view{width:min(820px,calc(100% - 32px))}
 .cert-view .dlg-body img{width:auto;max-width:100%;max-height:calc(min(90dvh,900px) - 180px);cursor:zoom-in}
 .cert-view .dlg-body img.zoomed{width:100%;max-height:none;cursor:zoom-out}
 @media (max-width:640px){.cert-view .dlg-body img{max-height:calc(92dvh - 170px)}}
+.products + .recipes{padding-top:0}

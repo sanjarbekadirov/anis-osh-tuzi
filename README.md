@@ -12,7 +12,7 @@ Jonli sayt: https://sanjarbekadirov.github.io/anis-osh-tuzi/
 | `data/site-config.js` | **Barcha tahrirlanadigan ma'lumot**: kontaktlar, texnologiya, sertifikatlar, B2B shartlar, texnik pasport, viloyatlar, do'konlar, `TELEGRAM_PROXY_URL` |
 | `data/recipes.js` | Retseptlar (UZ / RU) |
 | `assets/js/i18n.js` | Interfeys matnlari (UZ / RU) |
-| `assets/js/*.js` | Mantiq: til, kalkulyator, mahsulotlar + drawer, retsept modali, forma |
+| `assets/js/*.js` | Mantiq: til, mahsulotlar + drawer, retsept modali, forma |
 | `assets/css/style.css` | Uslublar |
 | `img/` | Rasmlar (WebP) |
 | `cloudflare-worker/` | Arizani Telegram'ga yuboruvchi proksi (alohida deploy qilinadi) |
