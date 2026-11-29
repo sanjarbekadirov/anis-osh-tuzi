@@ -1,7 +1,10 @@
+<!doctype html>
+<html lang="uz">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Anis osh tuzi</title>
-<meta name="description" content="Anis osh tuzi — yuvilgan, tozalangan va yodlangan osh tuzi. Oliy nav va Birinchi nav, halol sertifikatlangan. Sirdaryo viloyati, Yangiyer.">
+<title>Anis osh tuzi — yuvilgan, tozalangan, yodlangan tuz</title>
+<meta name="description" content="Anis osh tuzi: Oliy nav va Birinchi nav, 1 kg va 3 kg. Yuvilgan, tozalangan va yodlangan, halol sertifikatlangan. Ishlab chiqaruvchi — Yangiyer, Sirdaryo viloyati.">
 <meta name="theme-color" content="#AE195F">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,290 +15,26 @@
 <meta property="og:locale" content="uz_UZ">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-<style>
-/* Layout: "Dasturxon" — to'q vino va yorug' bo'limlar almashinadi; beshburchak kristall imzo shakl. Bitta yorug' mavzu (ataylab). */
-:root{
-  --magenta:#AE195F; --magenta-dk:#8E1250; --wine:#2A0816; --wine-2:#45102A; --blush:#F6B7D2;
-  --paper:#FCF7F9; --white:#FFFFFF; --ink:#030303; --muted:#6E5A64; --line:#EADCE2; --sky:#1F6FBF; --sky-dk:#185A9C;
-  --f-display:"Fahkwang", Georgia, "Times New Roman", serif;
-  --f-sans:"Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --pent:polygon(50% 0%,100% 38%,81% 100%,19% 100%,0% 38%);
-  --gut:max(16px,env(safe-area-inset-left,0px));
-  --gut-r:max(16px,env(safe-area-inset-right,0px));
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-sans);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:500}
-p{margin:0}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--magenta);outline-offset:3px;border-radius:2px}
-.dark :focus-visible,.partner :focus-visible{outline-color:#fff}
-.band{padding-left:var(--gut);padding-right:var(--gut-r)}
-.in{max-width:1200px;margin:0 auto}
-.label{font:600 12px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase}
-.h2{font:500 clamp(34px,5vw,56px)/1.04 var(--f-display);letter-spacing:-.015em}
-.lead{font-size:19px;color:var(--muted);max-width:56ch}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px/1 var(--f-sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.btn-primary{background:var(--magenta);color:#fff}
-.btn-primary:hover{background:var(--magenta-dk)}
-.btn-ghost{border-color:currentColor;background:transparent}
-.btn-ghost:hover{background:rgba(255,255,255,.1)}
-.btn-white{background:#fff;color:var(--magenta)}
-.btn-white:hover{background:var(--blush)}
-.ph{font:500 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--magenta);background:rgba(174,25,95,.08);padding:2px 6px;border-radius:3px}
-.dark .ph{color:var(--blush);background:rgba(246,183,210,.12)}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:10px 14px;z-index:100;border-radius:4px}
-.skip:focus{left:16px}
-
-/* ---------- Header ---------- */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--white)}
-.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
-.hdr .in{display:flex;align-items:center;gap:28px;height:72px}
-.logo img{height:34px;width:auto}
-.nav{display:flex;gap:26px;margin-left:auto}
-.nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--ink);padding:6px 0;border-bottom:1.5px solid transparent}
-.nav a:hover{border-bottom-color:var(--magenta);color:var(--magenta)}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.lang button{all:unset;cursor:pointer;font:600 12px/1 var(--f-sans);padding:7px 10px;border-radius:999px;color:var(--muted)}
-.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.lang button:focus-visible{outline:2px solid var(--magenta)}
-.hdr .btn{min-height:42px;padding:0 18px;font-size:14px}
-.menu-btn{all:unset;display:none;cursor:pointer;width:42px;height:42px;place-items:center;border-radius:50%;border:1px solid var(--line);margin-left:auto}
-.menu-btn:focus-visible{outline:2px solid var(--magenta)}
-.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:1.5px;background:var(--ink);position:relative;content:""}
-.menu-btn span::before{position:absolute;top:-6px}.menu-btn span::after{position:absolute;top:6px}
-
-/* ---------- Hero ---------- */
-.hero{background:var(--wine);color:#fff;position:relative;overflow:hidden}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:72px 88px}
-.hero .label{color:var(--blush)}
-.hero h1{font:500 clamp(48px,8vw,100px)/.95 var(--f-display);letter-spacing:-.025em;margin-top:22px}
-.hero h1 em{font-style:normal;color:var(--blush)}
-.hero p{font-size:19px;color:rgba(255,255,255,.78);max-width:44ch;margin-top:26px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.hero-photo{position:relative;justify-self:end;width:min(100%,460px)}
-.hero-photo .shape{aspect-ratio:5/6;clip-path:var(--pent);overflow:hidden;background:var(--wine-2)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-photo .badge{position:absolute;left:-18px;bottom:16%;background:#fff;color:var(--ink);padding:12px 16px;border-radius:4px;display:grid;gap:2px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5)}
-.hero-photo .badge b{font:600 15px/1.2 var(--f-sans)}
-.hero-photo .badge small{font-size:12px;color:var(--muted)}
-
-/* ---------- Marquee ---------- */
-.marq{background:var(--magenta);color:#fff;overflow:hidden;white-space:nowrap;padding-block:16px;border-block:1px solid rgba(255,255,255,.15)}
-.marq-track{display:inline-flex;animation:mq 34s linear infinite}
-.marq span{font:700 clamp(18px,2.4vw,26px)/1 var(--f-sans);text-transform:uppercase;letter-spacing:.01em;padding-right:28px;display:inline-flex;align-items:center;gap:28px}
-.marq span::after{content:"";width:14px;height:14px;background:#fff;clip-path:var(--pent);display:inline-block}
-@keyframes mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.marq-track{animation:none}}
-
-/* ---------- Process ---------- */
-.sec{padding-block:112px}
-.process .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
-.process .label{color:var(--magenta)}
-.process .h2{margin-top:16px}
-.process .lead{margin-top:20px}
-.process figure{margin:40px 0 0;aspect-ratio:4/3;overflow:hidden;border-radius:4px}
-.process figure img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.steps{list-style:none;margin:0;padding:0;display:grid}
-.steps li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:24px;padding-block:32px;border-top:1px solid var(--line)}
-.steps li:last-child{border-bottom:1px solid var(--line)}
-.ico{width:76px;height:76px;background:var(--magenta);clip-path:var(--pent);display:grid;place-items:center;color:#fff}
-.ico svg{width:30px;height:30px;margin-top:6px}
-.steps .n{font:500 12px/1 var(--f-sans);letter-spacing:.14em;color:var(--muted)}
-.steps h3{font:500 30px/1.1 var(--f-display);margin-top:8px}
-.steps p{color:var(--muted);margin-top:10px;max-width:46ch}
-
-/* ---------- Products ---------- */
-.products{padding-block:0 112px}
-.products .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.products .head .label{color:var(--magenta)}
-.products .head .h2{margin-top:16px}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.prod{color:#fff;border-radius:4px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);min-height:440px;position:relative}
-.prod.oliy{background:var(--magenta)}
-.prod.birinchi{background:var(--sky)}
-.prod .txt{padding:36px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
-.prod .grade{font:600 12px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;opacity:.8}
-.prod h3{font:500 44px/1 var(--f-display)}
-.prod p{color:rgba(255,255,255,.86);font-size:16px}
-.sizes{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-.sizes span{border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:7px 14px;font:600 14px/1 var(--f-sans)}
-.prod .btn{align-self:flex-start;margin-top:8px}
-.prod.oliy .btn{color:var(--magenta)}
-.prod.birinchi .btn{color:var(--sky)}
-.prod .pic{position:relative}
-.prod .pic img{position:absolute;inset:24px 24px 24px 0;width:calc(100% - 24px);height:calc(100% - 48px);object-fit:contain;transform:rotate(4deg);filter:drop-shadow(0 22px 24px rgba(0,0,0,.35));transition:transform .5s}
-.prod:hover .pic img{transform:rotate(0deg) scale(1.02)}
-.prod.birinchi .pic img{transform:rotate(-3deg)}
-@media (prefers-reduced-motion:reduce){.prod .pic img{transition:none}}
-
-/* ---------- Osh ---------- */
-.dark{background:var(--wine);color:#fff}
-.osh .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
-.osh figure{margin:0;position:relative}
-.osh figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:4px}
-.osh figure figcaption{position:absolute;right:-1px;bottom:24px;background:var(--magenta);color:#fff;padding:10px 16px;font:600 13px/1.2 var(--f-sans);letter-spacing:.04em}
-.osh .label{color:var(--blush)}
-.osh .h2{margin-top:16px}
-.osh .copy{color:rgba(255,255,255,.75);margin-top:20px;max-width:50ch}
-.calc{margin-top:36px;background:var(--wine-2);border-radius:4px;padding:28px;display:grid;gap:18px;border:1px solid rgba(255,255,255,.08)}
-.calc h3{font:600 18px/1.3 var(--f-sans)}
-.calc .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.calc label{font-size:15px;color:rgba(255,255,255,.8);min-width:120px}
-.calc input[type=range]{flex:1;min-width:160px;accent-color:var(--blush);height:28px}
-.calc .res{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
-.calc output{font:500 52px/1 var(--f-display);color:#fff;font-variant-numeric:tabular-nums}
-.calc .unit{font-size:15px;color:var(--blush)}
-.calc small{font-size:13px;color:rgba(255,255,255,.6)}
-
-/* ---------- Recipes ---------- */
-.recipes .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.recipes .label{color:var(--magenta)}
-.recipes .h2{margin-top:16px}
-.rgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
-.rcard{text-decoration:none;display:grid;gap:14px;align-content:start;color:var(--ink)}
-.rcard .im{overflow:hidden;border-radius:4px;aspect-ratio:4/5}
-.rcard:first-child .im{aspect-ratio:auto;height:100%;min-height:420px}
-.rcard:first-child{grid-template-rows:1fr auto}
-.rcard .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.rcard:hover .im img{transform:scale(1.04)}
-.rcard h3{font:500 26px/1.15 var(--f-display)}
-.rcard .meta{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center}
-.rcard .meta::before{content:"";width:9px;height:9px;background:var(--magenta);clip-path:var(--pent)}
-@media (prefers-reduced-motion:reduce){.rcard .im img{transition:none}}
-
-/* ---------- Trust ---------- */
-.trust{background:var(--white);border-block:1px solid var(--line)}
-.trust .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:64px;align-items:center}
-.trust .label{color:var(--magenta)}
-.trust .h2{margin-top:16px}
-.trust .lead{margin-top:18px}
-.certs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.cert{border:1.5px dashed var(--line);border-radius:4px;aspect-ratio:3/4;display:grid;place-items:center;text-align:center;padding:20px;gap:10px;align-content:center;background:var(--paper)}
-.cert .ico{width:64px;height:64px;margin:0 auto}
-.cert-img{margin:0;padding:0;border:0;background:none;display:grid;grid-template-rows:1fr auto;gap:12px;place-items:stretch;text-align:left}
-.cert-img img{width:100%;height:100%;object-fit:cover;border-radius:4px;min-height:0}
-.cert-img figcaption{display:grid;gap:2px}
-.cert-img small{font-size:13px;color:var(--muted)}
-.cert b{font:600 16px/1.3 var(--f-sans)}
-
-/* ---------- Where to buy ---------- */
-.where .label{color:var(--magenta)}
-.where .h2{margin-top:16px}
-.where .lead{margin-top:18px}
-.where-box{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.regions{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
-.regions button{all:unset;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:500 15px/1 var(--f-sans);transition:border-color .2s}
-.regions button:hover{border-color:var(--magenta)}
-.regions button[aria-pressed="true"]{background:var(--magenta);border-color:var(--magenta);color:#fff}
-.regions button:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
-.stores{background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px;display:grid;gap:16px;align-content:start;min-height:260px}
-.stores h3{font:500 30px/1.1 var(--f-display)}
-.stores ul{list-style:none;margin:0;padding:0;display:grid}
-.stores li{display:flex;justify-content:space-between;gap:16px;padding-block:14px;border-top:1px solid var(--line);font-size:15px;flex-wrap:wrap}
-.stores li span:last-child{color:var(--muted)}
-
-/* ---------- Partner ---------- */
-.partner{background:var(--magenta);color:#fff;position:relative;overflow:hidden}
-.partner::after{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;background:rgba(255,255,255,.07);clip-path:var(--pent);pointer-events:none}
-.partner .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;position:relative;z-index:1}
-.partner .label{color:var(--blush)}
-.partner .h2{margin-top:16px}
-.partner .copy{margin-top:20px;color:rgba(255,255,255,.85);max-width:46ch}
-.partner ul{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:12px}
-.partner li{display:flex;gap:12px;align-items:baseline}
-.partner li::before{content:"";flex:none;width:10px;height:10px;background:#fff;clip-path:var(--pent)}
-form{background:#fff;color:var(--ink);border-radius:4px;padding:32px;display:grid;gap:18px;align-content:start}
-form h3{font:500 28px/1.1 var(--f-display)}
-.field{display:grid;gap:6px}
-.field label{font:600 13px/1 var(--f-sans)}
-.field input,.field select{font:400 16px/1 var(--f-sans);height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);width:100%}
-.field input:focus,.field select:focus{border-color:var(--magenta);outline:none;box-shadow:0 0 0 3px rgba(174,25,95,.18)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.types{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
-.types legend{font:600 13px/1 var(--f-sans);margin-bottom:8px;padding:0}
-.types label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
-.types input{accent-color:var(--magenta);margin:0}
-.types label:has(input:checked){border-color:var(--magenta);background:rgba(174,25,95,.06)}
-.form-note{font-size:13px;color:var(--muted)}
-.ok{background:#EAF7EF;color:#14532D;border-radius:4px;padding:12px 14px;font-size:14px}
-
-
-/* ---------- Hex band (guidebook: bloknot, sumka) ---------- */
-.hexband{height:97px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.5' viewBox='0 0 84 48.5'%3E%3Cpath d='M0 24.25L14 0h28l14 24.25-14 24.25H14zM56 24.25h28' fill='none' stroke='white' stroke-opacity='.55' stroke-width='1.2'/%3E%3C/svg%3E");background-size:84px 48.5px;background-position:left bottom;pointer-events:none}
-.partner .hexband{position:absolute;left:0;right:0;bottom:0;opacity:.7;-webkit-mask-image:linear-gradient(to top,#000 40%,transparent);mask-image:linear-gradient(to top,#000 40%,transparent)}
-
-/* ---------- Footer ---------- */
-.ftr{padding-block:72px 40px}
-.ftr .in{display:grid;gap:48px}
-.ftr .top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
-.ftr .inv{height:40px;width:auto;filter:grayscale(1) invert(1) contrast(4);mix-blend-mode:screen}
-.ftr .slogan{font:500 28px/1.15 var(--f-display);margin-top:20px;max-width:16ch}
-.ftr h4{font:600 12px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blush);margin-bottom:16px}
-.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
-.ftr ul a{text-decoration:none;color:rgba(255,255,255,.8)}
-.ftr ul a:hover{color:#fff}
-.ftr .bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--wine-2);padding-top:24px;font-size:13px;color:rgba(255,255,255,.55)}
-
-/* ---------- Responsive ---------- */
-@media (max-width:1020px){
-  .nav,.hdr .lang,.hdr .btn{display:none}
-  .menu-btn{display:grid}
-  .hdr.open .nav{display:flex;position:absolute;left:0;right:0;top:72px;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px var(--gut-r) 16px var(--gut)}
-  .hdr.open .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
-  .rgrid{grid-template-columns:1fr 1fr}
-  .rcard:first-child{grid-column:1/-1}
-  .rcard:first-child .im{min-height:0;aspect-ratio:16/10}
-  .prod{grid-template-columns:1fr;min-height:0}
-  .prod .pic{height:300px}
-  .prod .pic img{inset:0 36px 32px 36px;width:calc(100% - 72px);height:calc(100% - 32px)}
-}
-@media (max-width:860px){
-  .sec{padding-block:72px}
-  .products{padding-block:0 72px}
-  .hero .in,.process .in,.osh .in,.trust .in,.partner .in,.where-box{grid-template-columns:1fr;gap:40px}
-  .hero .in{padding-block:48px 64px}
-  .hero-photo{justify-self:center;width:min(86%,380px)}
-  .hero-photo .badge{left:-8px}
-  .pgrid{grid-template-columns:1fr}
-  .ftr .top{grid-template-columns:1fr 1fr}
-  .ftr .top > div:first-child{grid-column:1/-1}
-}
-@media (max-width:520px){
-  body{font-size:16px}
-  .rgrid{grid-template-columns:1fr}
-  .rcard .im{aspect-ratio:16/11}
-  .two{grid-template-columns:1fr}
-  form{padding:22px}
-  .prod .txt{padding:26px}
-  .steps li{grid-template-columns:56px minmax(0,1fr);gap:16px}
-  .ico{width:56px;height:56px}.ico svg{width:24px;height:24px}
-  .calc{padding:20px}
-  .certs{gap:12px}
-}
-</style>
-
-<a class="skip" href="#main">Asosiy qismga o'tish</a>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Asosiy qismga o'tish</a>
 
 <header class="hdr band" id="hdr">
   <div class="in">
-    <a class="logo" href="#top" aria-label="Anis osh tuzi, bosh sahifa"><img src="img/logo.jpg" alt="Anis osh tuzi" width="99" height="34"></a>
-    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menyuni ochish"><span></span></button>
-    <nav class="nav" id="nav" aria-label="Asosiy menyu">
-      <a href="#sifat">Sifat</a>
-      <a href="#navlar">Mahsulotlar</a>
-      <a href="#osh">Osh va retseptlar</a>
-      <a href="#qayerdan">Qayerdan olish</a>
-      <a href="#hamkorlik">Hamkorlik</a>
+    <a class="logo" href="#top" data-i18n-aria="logo.home" aria-label="Anis osh tuzi, bosh sahifa"><img src="img/logo.jpg" alt="Anis osh tuzi" width="99" height="34"></a>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav" data-i18n-aria="menu.open" aria-label="Menyuni ochish"><span></span></button>
+    <nav class="nav" id="nav" data-i18n-aria="nav.label" aria-label="Asosiy menyu">
+      <a href="#sifat" data-i18n="nav.quality">Sifat</a>
+      <a href="#navlar" data-i18n="nav.products">Mahsulotlar</a>
+      <a href="#osh" data-i18n="nav.osh">Osh va retseptlar</a>
+      <a href="#qayerdan" data-i18n="nav.where">Qayerdan olish</a>
+      <a href="#hamkorlik" data-i18n="nav.partner">Hamkorlik</a>
     </nav>
-    <div class="lang" role="group" aria-label="Til"><button type="button" aria-pressed="true">UZ</button><button type="button" aria-pressed="false">RU</button></div>
-    <a class="btn btn-primary" href="#qayerdan">Qayerdan olish</a>
+    <div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Til"><button type="button" data-lang="uz" aria-pressed="true" lang="uz">UZ</button><button type="button" data-lang="ru" aria-pressed="false" lang="ru">RU</button></div>
+    <a class="btn btn-primary hdr-cta" href="#qayerdan" data-i18n="hdr.cta">Qayerdan olish</a>
   </div>
 </header>
 
@@ -305,49 +44,44 @@ form h3{font:500 28px/1.1 var(--f-display)}
   <canvas id="crystals" aria-hidden="true"></canvas>
   <div class="in">
     <div>
-      <p class="label">Osh tuzi · Oliy nav · Birinchi nav</p>
-      <h1>Har taomga <em>haqiqiy</em> ta'm</h1>
-      <p>Yuvilgan, tozalangan va yodlangan osh tuzi. Oshdan tortib salatgacha, har kungi dasturxon uchun.</p>
+      <p class="label" data-i18n="hero.label">Osh tuzi · Oliy nav · Birinchi nav</p>
+      <h1 data-i18n-html="hero.title">Har taomga <em>haqiqiy</em> ta'm</h1>
+      <p data-i18n="hero.text">Yuvilgan, tozalangan va yodlangan osh tuzi. Oshdan tortib salatgacha, har kungi dasturxon uchun.</p>
       <div class="ctas">
-        <a class="btn btn-white" href="#qayerdan">Yaqin do'konni topish</a>
-        <a class="btn btn-ghost" href="#navlar">Navlar bilan tanishish</a>
+        <a class="btn btn-white" href="#qayerdan" data-i18n="hero.cta1">Yaqin do'konni topish</a>
+        <a class="btn btn-ghost" href="#hamkorlik" data-i18n="hero.cta2">Ulgurji / Hamkorlik</a>
       </div>
     </div>
     <div class="hero-photo">
-      <div class="shape"><img src="img/chef.webp" alt="Oshpaz Anis Oliy nav paketini ko'rsatib, qozonda osh damlamoqda" width="800" height="1000"></div>
-      <div class="badge"><b>Halol sertifikatlangan</b><small>Yodlangan osh tuzi</small></div>
+      <div class="shape"><img src="img/chef.webp" data-i18n-alt="hero.alt" alt="Oshpaz Anis Oliy nav paketini ko'rsatib, qozonda osh damlamoqda" width="800" height="1000"></div>
+      <div class="badge"><b data-i18n="hero.badge">Halol sertifikatlangan</b><small data-i18n="hero.badgeSub">Yodlangan osh tuzi</small></div>
     </div>
   </div>
 </section>
 
-<div class="marq" aria-hidden="true">
-  <div class="marq-track">
-    <span>Yuvilgan</span><span>Tozalangan</span><span>Yodlangan</span><span>Halol</span><span>Har oshga kerakli ta'm</span>
-    <span>Yuvilgan</span><span>Tozalangan</span><span>Yodlangan</span><span>Halol</span><span>Har oshga kerakli ta'm</span>
-  </div>
-</div>
+<div class="marq" aria-hidden="true"><div class="marq-track" id="marq"></div></div>
 
 <!-- PROCESS -->
 <section class="process sec band" id="sifat">
   <div class="in">
     <div>
-      <p class="label">Ta'mning tabiiy siri</p>
-      <h2 class="h2">Paketga tushguncha uch bosqich</h2>
-      <p class="lead">Har bir Anis paketidagi uch so'z oddiy reklama emas. Bu tuz Sirdaryo viloyati, Yangiyer shahridagi korxonada bosib o'tadigan yo'l.</p>
-      <figure><img src="img/kitchen.webp" alt="Oshxonada qozon yonida turgan Anis Birinchi nav paketi" width="800" height="920" loading="lazy"></figure>
+      <p class="label" data-i18n="process.label">Ta'mning tabiiy siri</p>
+      <h2 class="h2" data-i18n="process.title">Paketga tushguncha uch bosqich</h2>
+      <p class="lead" data-i18n="process.lead"></p>
+      <figure><img src="img/kitchen.webp" data-i18n-alt="process.alt" alt="" width="800" height="920" loading="lazy" decoding="async"></figure>
     </div>
     <ol class="steps">
       <li>
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div>
-        <div><p class="n">01</p><h3>Yuvilgan</h3><p>Tuz toza suvda yuviladi, tuproq va begona aralashmalar ketadi. <span class="ph">[jarayon tafsiloti mijozdan]</span></p></div>
+        <div><p class="n">01</p><h3 data-i18n="step1">Yuvilgan</h3><p data-cfg="technology.washing"></p></div>
       </li>
       <li>
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></div>
-        <div><p class="n">02</p><h3>Tozalangan</h3><p>Yuvilgan tuz tozalanadi va bir xil maydalikka keltiriladi. Shuning uchun taomda tekis eriydi. <span class="ph">[usul nomi]</span></p></div>
+        <div><p class="n">02</p><h3 data-i18n="step2">Tozalangan</h3><p data-cfg="technology.cleaning"></p></div>
       </li>
       <li>
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div>
-        <div><p class="n">03</p><h3>Yodlangan</h3><p>Tuzga yod qo'shiladi. Yod qalqonsimon bez uchun kerak, organizm uni o'zi ishlab chiqarmaydi. <span class="ph">[yod me'yori, mg/kg]</span></p></div>
+        <div><p class="n">03</p><h3 data-i18n="step3">Yodlangan</h3><p><span data-cfg="technology.iodine"></span> <b class="norm" data-cfg="technology.iodineNorm"></b></p></div>
       </li>
     </ol>
   </div>
@@ -357,29 +91,33 @@ form h3{font:500 28px/1.1 var(--f-display)}
 <section class="products band" id="navlar">
   <div class="in">
     <div class="head">
-      <div><p class="label">Mahsulotlar</p><h2 class="h2">Ikki nav, bitta sifat</h2></div>
-      <p class="lead" style="max-width:40ch">Paket rangidan taniysiz: pushti — Oliy nav, ko'k — Birinchi nav.</p>
+      <div><p class="label" data-i18n="products.label">Mahsulotlar</p><h2 class="h2" data-i18n="products.title">Ikki nav, bitta sifat</h2></div>
+      <p class="lead" style="max-width:40ch" data-i18n="products.lead"></p>
     </div>
     <div class="pgrid">
-      <article class="prod oliy">
+      <article class="prod oliy" data-product="oliy">
         <div class="txt">
-          <p class="grade">Высший сорт</p>
-          <h3>Oliy nav</h3>
-          <p>Eng yuqori nav. Tayyor taomga, salat va pishiriqlarga sepish uchun. <span class="ph" style="color:#fff;background:rgba(255,255,255,.16)">[navlar farqi mijozdan]</span></p>
-          <div class="sizes" aria-label="Qadoq hajmi"><span>1 kg</span></div>
-          <a class="btn btn-white" href="#qayerdan">Qayerdan olish</a>
+          <p class="grade" data-i18n="prod.eyebrow">Yodlangan osh tuzi</p>
+          <h3 data-i18n="grade.oliy">Oliy nav</h3>
+          <p class="desc"></p>
+          <div class="sizes" role="group" data-i18n-aria="sizes.label"></div>
+          <div class="acts">
+            <a class="btn btn-white" href="#qayerdan" data-i18n="btn.where">Qayerdan olish</a>
+          </div>
         </div>
-        <div class="pic"><img src="img/pk-oliy.webp" alt="Anis Oliy nav, 1 kg pushti paket" width="448" height="640" loading="lazy"></div>
+        <div class="pic"><img src="img/pk-oliy.webp" alt="" width="448" height="640" loading="lazy" decoding="async"></div>
       </article>
-      <article class="prod birinchi">
+      <article class="prod birinchi" data-product="birinchi">
         <div class="txt">
-          <p class="grade">Первый сорт</p>
-          <h3>Birinchi nav</h3>
-          <p>Har kungi pishirish uchun: osh, sho'rva, tuzlama. Katta oila va oshxonalar uchun 3 kg qadoq ham bor.</p>
-          <div class="sizes" aria-label="Qadoq hajmi"><span>1 kg</span><span>3 kg</span></div>
-          <a class="btn btn-white" href="#qayerdan">Qayerdan olish</a>
+          <p class="grade" data-i18n="prod.eyebrow">Yodlangan osh tuzi</p>
+          <h3 data-i18n="grade.birinchi">Birinchi nav</h3>
+          <p class="desc"></p>
+          <div class="sizes" role="group" data-i18n-aria="sizes.label"></div>
+          <div class="acts">
+            <a class="btn btn-white" href="#qayerdan" data-i18n="btn.where">Qayerdan olish</a>
+          </div>
         </div>
-        <div class="pic"><img src="img/pk-birinchi.webp" alt="Anis Birinchi nav, 1 kg ko'k paket" width="469" height="640" loading="lazy"></div>
+        <div class="pic"><img src="img/pk-birinchi.webp" alt="" width="468" height="640" loading="lazy" decoding="async"></div>
       </article>
     </div>
   </div>
@@ -389,24 +127,24 @@ form h3{font:500 28px/1.1 var(--f-display)}
 <section class="osh sec dark band" id="osh">
   <div class="in">
     <figure>
-      <img src="img/table.webp" alt="Dasturxonda osh, salat va Anis paketlari" width="800" height="985" loading="lazy">
-      <figcaption>Har oshga kerakli ta'm</figcaption>
+      <img src="img/table.webp" data-i18n-alt="osh.alt" alt="" width="800" height="985" loading="lazy" decoding="async">
+      <figcaption data-i18n="osh.caption">Har oshga kerakli ta'm</figcaption>
     </figure>
     <div>
-      <p class="label">Osh tuzi</p>
-      <h2 class="h2">Nomi bejiz «osh tuzi» emas</h2>
-      <p class="copy">Osh tuzni kechirmaydi: kam bo'lsa ta'msiz, ko'p bo'lsa buzilgan. Guruch miqdorini kiriting, qancha tuz kerakligini aytamiz.</p>
+      <p class="label" data-i18n="osh.label">Osh tuzi</p>
+      <h2 class="h2" data-i18n="osh.title">Nomi bejiz «osh tuzi» emas</h2>
+      <p class="copy" data-i18n="osh.copy"></p>
       <div class="calc">
-        <h3>Osh uchun tuz kalkulyatori</h3>
+        <h3 data-i18n="calc.title">Osh uchun tuz kalkulyatori</h3>
         <div class="row">
-          <label for="rice">Guruch: <b id="riceV">1</b> kg</label>
+          <label for="rice"><span data-i18n="calc.rice">Guruch:</span> <b id="riceV">1</b> <span data-i18n="unit.kg">kg</span></label>
           <input type="range" id="rice" min="0.5" max="10" step="0.5" value="1" aria-describedby="calcNote">
         </div>
         <div class="res" aria-live="polite">
-          <div><output id="saltG" for="rice">25</output> <span class="unit">gramm</span></div>
-          <div><output id="saltS" for="rice">1½</output> <span class="unit">osh qoshiq</span></div>
+          <div><output id="saltG" for="rice">25</output> <span class="unit" data-i18n="calc.g">gramm</span></div>
+          <div><output id="saltS" for="rice">1½</output> <span class="unit" data-i18n="calc.spoon">osh qoshiq</span></div>
         </div>
-        <small id="calcNote">Taxminiy hisob: 1 kg guruchga ~25 g, zirvak va guruch uchun birga. <span class="ph">[me'yorni oshpaz tasdiqlaydi]</span></small>
+        <small id="calcNote" data-i18n="calc.note"></small>
       </div>
     </div>
   </div>
@@ -416,23 +154,9 @@ form h3{font:500 28px/1.1 var(--f-display)}
 <section class="recipes sec band" id="retseptlar">
   <div class="in">
     <div class="head">
-      <div><p class="label">Retseptlar</p><h2 class="h2">Dasturxonga nima tortamiz?</h2></div>
-      <a class="btn btn-ghost" href="#retseptlar" style="color:var(--magenta)">Barcha retseptlar</a>
+      <div><p class="label" data-i18n="recipes.label">Retseptlar</p><h2 class="h2" data-i18n="recipes.title">Dasturxonga nima tortamiz?</h2></div>
     </div>
-    <div class="rgrid">
-      <a class="rcard" href="#retseptlar">
-        <div class="im"><img src="img/woman.webp" alt="Non va no'xat sho'rva bilan dasturxon" width="820" height="764" loading="lazy"></div>
-        <div><h3>No'xat sho'rva va tandir non</h3><p class="meta"><span class="ph">[vaqt · necha kishilik]</span></p></div>
-      </a>
-      <a class="rcard" href="#retseptlar">
-        <div class="im"><img src="img/salad.webp" alt="Yangi sabzavot salatiga tuz sepilmoqda" width="900" height="767" loading="lazy"></div>
-        <div><h3>Yangi sabzavot salati</h3><p class="meta"><span class="ph">[vaqt]</span></p></div>
-      </a>
-      <a class="rcard" href="#retseptlar">
-        <div class="im"><img src="img/blue.webp" alt="Sabzavotlar va Anis paketi oshxona stolida" width="900" height="838" loading="lazy"></div>
-        <div><h3>Qishga tuzlama</h3><p class="meta"><span class="ph">[vaqt]</span></p></div>
-      </a>
-    </div>
+    <div class="rgrid" id="rgrid"></div>
   </div>
 </section>
 
@@ -440,33 +164,26 @@ form h3{font:500 28px/1.1 var(--f-display)}
 <section class="trust sec band">
   <div class="in">
     <div>
-      <p class="label">Ishonch</p>
-      <h2 class="h2">Hujjatlari ochiq</h2>
-      <p class="lead">Halol sertifikati va sifat hujjatlarini shu yerda ko'rishingiz mumkin. Ulgurji xaridorlar to'liq paketni so'rashi mumkin.</p>
+      <p class="label" data-i18n="trust.label">Ishonch</p>
+      <h2 class="h2" data-i18n="trust.title">Hujjatlari ochiq</h2>
+      <p class="lead" data-i18n="trust.lead"></p>
     </div>
-    <div class="certs">
-      <figure class="cert cert-img"><img src="img/halol-cert.webp" alt="«ANIS-PREMIUM-YAN» MChJ halol sertifikati, UKcert" width="420" height="576" loading="lazy"><figcaption><b>Halol sertifikati</b><small>UKcert · № UQ-2026102423 · 2029-yil oktabrgacha</small></figcaption></figure>
-      <div class="cert"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg></div><b>Sifat sertifikati</b><span class="ph">[GOST / O'z DSt raqami]</span></div>
-    </div>
+    <div class="certs" id="certs"></div>
   </div>
 </section>
 
 <!-- WHERE TO BUY -->
 <section class="where sec band" id="qayerdan">
   <div class="in">
-    <p class="label">Qayerdan olish</p>
-    <h2 class="h2">Viloyatingizni tanlang</h2>
-    <p class="lead">Anis sotiladigan do'konlar va dilerlar ro'yxati.</p>
+    <p class="label" data-i18n="where.label">Qayerdan olish</p>
+    <h2 class="h2" data-i18n="where.title">Viloyatingizni tanlang</h2>
+    <p class="lead" data-i18n="where.lead"></p>
     <div class="where-box">
-      <div class="regions" id="regions" role="group" aria-label="Viloyatlar"></div>
+      <div class="regions" id="regions" role="group" data-i18n-aria="where.regions"></div>
       <div class="stores" aria-live="polite">
-        <h3 id="regionName">Toshkent shahri</h3>
-        <ul>
-          <li><span class="ph">[do'kon / diler nomi]</span><span class="ph">[manzil]</span></li>
-          <li><span class="ph">[do'kon / diler nomi]</span><span class="ph">[manzil]</span></li>
-          <li><span class="ph">[do'kon / diler nomi]</span><span class="ph">[manzil]</span></li>
-        </ul>
-        <p class="form-note">Ro'yxat admin paneldan yangilanadi. Xarita versiyasi ikkinchi bosqichda.</p>
+        <h3 id="regionName"></h3>
+        <ul id="storeList"></ul>
+        <p class="form-note" id="storeEmpty" data-i18n="where.empty" hidden></p>
       </div>
     </div>
   </div>
@@ -476,30 +193,26 @@ form h3{font:500 28px/1.1 var(--f-display)}
 <section class="partner sec band" id="hamkorlik">
   <div class="in">
     <div>
-      <p class="label">Hamkorlik</p>
-      <h2 class="h2">Anisni do'koningizga olib keling</h2>
-      <p class="copy">Diler, do'kon yoki restoran bo'lsangiz, arizani qoldiring. Savdo bo'limi siz bilan bog'lanadi.</p>
-      <ul>
-        <li>Ulgurji narxlar <span class="ph" style="color:#fff;background:rgba(255,255,255,.16)">[shartlar]</span></li>
-        <li>Minimal partiya <span class="ph" style="color:#fff;background:rgba(255,255,255,.16)">[hajm]</span></li>
-        <li>Yetkazib berish <span class="ph" style="color:#fff;background:rgba(255,255,255,.16)">[hududlar]</span></li>
-      </ul>
+      <p class="label" data-i18n="partner.label">Hamkorlik</p>
+      <h2 class="h2" data-i18n="partner.title">Anisni do'koningizga olib keling</h2>
+      <p class="copy" data-i18n="partner.copy"></p>
+      <ul id="terms"></ul>
     </div>
     <form id="partnerForm" novalidate>
-      <h3>Hamkorlik arizasi</h3>
+      <h3 data-i18n="form.title">Hamkorlik arizasi</h3>
       <div class="two">
-        <div class="field"><label for="p-name">Ismingiz</label><input id="p-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="p-phone">Telefon</label><input id="p-phone" name="phone" type="tel" autocomplete="tel" placeholder="+998" required></div>
+        <div class="field"><label for="p-name" data-i18n="form.name">Ismingiz</label><input id="p-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="p-phone" data-i18n="form.phone">Telefon</label><input id="p-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998" required></div>
       </div>
-      <div class="field"><label for="p-region">Viloyat</label><select id="p-region" name="region"></select></div>
+      <div class="field"><label for="p-region" data-i18n="form.region">Viloyat</label><select id="p-region" name="region"></select></div>
       <fieldset class="types">
-        <legend>Siz kimsiz?</legend>
-        <label><input type="radio" name="type" value="diler" id="t-diler" checked> Diler</label>
-        <label><input type="radio" name="type" value="dokon" id="t-dokon"> Do'kon</label>
-        <label><input type="radio" name="type" value="restoran" id="t-rest"> Restoran / oshxona</label>
+        <legend data-i18n="form.type">Siz kimsiz?</legend>
+        <label><input type="radio" name="type" value="diler" checked> <span data-i18n="type.diler">Diler</span></label>
+        <label><input type="radio" name="type" value="dokon"> <span data-i18n="type.dokon">Do'kon</span></label>
+        <label><input type="radio" name="type" value="restoran"> <span data-i18n="type.restoran">Restoran / oshxona</span></label>
       </fieldset>
-      <button class="btn btn-primary" type="submit">Ariza yuborish</button>
-      <p class="form-note" id="formMsg">Ariza savdo bo'limining Telegram guruhiga tushadi.</p>
+      <button class="btn btn-primary" type="submit" data-i18n="form.submit">Ariza yuborish</button>
+      <p class="form-note" id="formMsg" data-i18n="form.note"></p>
     </form>
   </div>
   <div class="hexband" aria-hidden="true"></div>
@@ -510,72 +223,23 @@ form h3{font:500 28px/1.1 var(--f-display)}
   <div class="in">
     <div class="top">
       <div>
-        <img class="inv" src="img/logo.jpg" alt="Anis osh tuzi" width="116" height="40">
-        <p class="slogan">Ta'mni Anis bilan his qiling</p>
+        <img class="inv" src="img/logo.jpg" alt="Anis osh tuzi" width="116" height="40" loading="lazy" decoding="async">
+        <p class="slogan" data-i18n="ftr.slogan">Ta'mni Anis bilan his qiling</p>
       </div>
-      <div><h4>Sayt</h4><ul><li><a href="#sifat">Sifat</a></li><li><a href="#navlar">Mahsulotlar</a></li><li><a href="#osh">Retseptlar</a></li><li><a href="#qayerdan">Qayerdan olish</a></li></ul></div>
-      <div><h4>Aloqa</h4><ul><li><span class="ph">[+998 __ ___ __ __]</span></li><li>Sirdaryo viloyati, Yangiyer sh., Hamkorlik ko'chasi <span class="ph">[uy raqami]</span></li><li><span class="ph">[ish vaqti]</span></li></ul></div>
-      <div><h4>Ijtimoiy tarmoqlar</h4><ul><li><a href="#top">Instagram <span class="ph">[havola]</span></a></li><li><a href="#top">Telegram <span class="ph">[havola]</span></a></li></ul></div>
+      <div><h4 data-i18n="ftr.site">Sayt</h4><ul><li><a href="#sifat" data-i18n="nav.quality">Sifat</a></li><li><a href="#navlar" data-i18n="nav.products">Mahsulotlar</a></li><li><a href="#retseptlar" data-i18n="ftr.recipes">Retseptlar</a></li><li><a href="#qayerdan" data-i18n="nav.where">Qayerdan olish</a></li></ul></div>
+      <div id="ftrContact"><h4 data-i18n="ftr.contact">Aloqa</h4><ul></ul></div>
+      <div id="ftrSocial"><h4 data-i18n="ftr.social">Ijtimoiy tarmoqlar</h4><ul></ul></div>
     </div>
-    <div class="bottom"><span>© 2026 «ANIS-PREMIUM-YAN» MChJ</span><span>UZ · RU</span></div>
+    <div class="bottom"><span id="legal">© 2026 «ANIS-PREMIUM-YAN» MChJ</span></div>
   </div>
 </footer>
 
-<script>
-// Mobile menu
-(function(){
-  const h=document.getElementById('hdr'),b=document.getElementById('menuBtn');
-  b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menyuni yopish':'Menyuni ochish');});
-  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{h.classList.remove('open');b.setAttribute('aria-expanded','false');}));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});
-  document.querySelectorAll('.lang button').forEach(x=>x.addEventListener('click',()=>document.querySelectorAll('.lang button').forEach(y=>y.setAttribute('aria-pressed',y===x))));
-})();
-
-// Regions
-(function(){
-  const R=["Toshkent shahri","Toshkent viloyati","Andijon","Buxoro","Farg'ona","Jizzax","Xorazm","Namangan","Navoiy","Qashqadaryo","Qoraqalpog'iston","Samarqand","Sirdaryo","Surxondaryo"];
-  const box=document.getElementById('regions'),name=document.getElementById('regionName'),sel=document.getElementById('p-region');
-  R.forEach((r,i)=>{
-    const b=document.createElement('button');b.type='button';b.textContent=r;b.setAttribute('aria-pressed',i===0);
-    b.addEventListener('click',()=>{box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));name.textContent=r;});
-    box.appendChild(b);
-    const o=document.createElement('option');o.textContent=r;sel.appendChild(o);
-  });
-})();
-
-// Salt calculator (1 kg guruch ≈ 25 g tuz; 1 osh qoshiq ≈ 18 g)
-(function(){
-  const r=document.getElementById('rice'),v=document.getElementById('riceV'),g=document.getElementById('saltG'),s=document.getElementById('saltS');
-  function spoons(x){const h=Math.round(x*2)/2;const w=Math.floor(h);return h<0.5?'½':(w?w:'')+(h-w?'½':'');}
-  function up(){const kg=+r.value;v.textContent=String(kg).replace('.',',');const gr=Math.round(kg*25);g.textContent=gr;s.textContent=spoons(gr/18);r.setAttribute('aria-valuetext',kg+' kilogramm guruch, '+gr+' gramm tuz');}
-  r.addEventListener('input',up);up();
-})();
-
-// Partner form (demo: no real submission)
-(function(){
-  const f=document.getElementById('partnerForm'),m=document.getElementById('formMsg');
-  f.addEventListener('submit',e=>{
-    e.preventDefault();
-    const n=f.querySelector('#p-name'),p=f.querySelector('#p-phone');
-    if(!n.value.trim()){m.className='form-note';m.textContent='Ismingizni kiriting.';n.focus();return;}
-    if(p.value.replace(/\D/g,'').length<9){m.className='form-note';m.textContent='Telefon raqamini to\'liq kiriting, masalan +998 90 123 45 67.';p.focus();return;}
-    m.className='ok';m.textContent='Namuna rejimi: haqiqiy saytda bu ariza Telegram guruhiga yuboriladi.';
-  });
-})();
-
-// Crystal canvas in hero
-(function(){
-  const cv=document.getElementById('crystals'),ctx=cv.getContext('2d');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W,H,parts=[],mouse={x:-999,y:-999};
-  function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
-  function make(){parts=[];const n=Math.min(140,Math.round(W*H/9000));for(let i=0;i<n;i++)parts.push({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*Math.random()*7,a:Math.random()*6.28,va:(Math.random()-.5)*.008,vy:.15+Math.random()*.35,vx:0,o:.06+Math.random()*.16,pink:Math.random()<.45});}
-  function draw(p){ctx.beginPath();for(let k=0;k<5;k++){const t=p.a+k*1.2566;ctx.lineTo(p.x+Math.cos(t)*p.r,p.y+Math.sin(t)*p.r);}ctx.closePath();ctx.fillStyle=(p.pink?'rgba(246,183,210,':'rgba(255,255,255,')+p.o+')';ctx.fill();}
-  function frame(){ctx.clearRect(0,0,W,H);for(const p of parts){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);if(d<90&&d>0){p.vx+=dx/d*.4;p.y+=dy/d*1.4;}p.vx*=.93;p.x+=p.vx;if(!reduce){p.y+=p.vy;p.a+=p.va;}if(p.y>H+10){p.y=-10;p.x=Math.random()*W;}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;draw(p);}if(!reduce)requestAnimationFrame(frame);}
-  size();make();frame();
-  addEventListener('resize',()=>{size();make();if(reduce)frame();});
-  const hero=cv.parentElement;
-  hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
-  hero.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999;});
-})();
-</script>
+<script src="data/site-config.js"></script>
+<script src="data/recipes.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/recipes.js"></script>
+<script src="assets/js/form.js"></script>
+</body>
+</html>
