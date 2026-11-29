@@ -113,8 +113,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .prod.birinchi .btn{color:var(--sky)}
 .prod .pic{position:relative}
 .prod .pic img{position:absolute;inset:24px 24px 24px 0;width:calc(100% - 24px);height:calc(100% - 48px);object-fit:contain;transform:rotate(4deg);filter:drop-shadow(0 22px 24px rgba(0,0,0,.35));transition:transform .5s}
-.prod:hover .pic img{transform:rotate(0deg) scale(1.02)}
+
 .prod.birinchi .pic img{transform:rotate(-3deg)}
+.prod:hover .pic img,.prod.birinchi:hover .pic img,.prod:focus-within .pic img{transform:rotate(0deg) scale(1.02)}
 @media (prefers-reduced-motion:reduce){.prod .pic img{transition:none}}
 
 /* ---------- Osh ---------- */
