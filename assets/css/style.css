@@ -273,3 +273,60 @@ form h3{font:500 28px/1.1 var(--f-display)}
 .partner li span{color:rgba(255,255,255,.75)}
 .certs.one{grid-template-columns:minmax(0,320px)}
 .ftr ul li{color:rgba(255,255,255,.8)}
+
+/* ---------- Stage 2: size switcher ---------- */
+.prod .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.prod .acts .btn{margin-top:0}
+.prod .btn-ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+.prod .btn-ghost:hover{background:rgba(255,255,255,.14)}
+.sizes button.chip{all:unset;cursor:pointer;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:9px 16px;font:600 14px/1 var(--f-sans);transition:background .2s,color .2s}
+.sizes button.chip:hover{border-color:#fff}
+.sizes button.chip[aria-pressed="true"]{background:#fff;color:var(--sky);border-color:#fff}
+.prod.oliy .sizes button.chip[aria-pressed="true"]{color:var(--magenta)}
+.sizes button.chip:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.size-badge{position:absolute;right:20px;top:20px;z-index:2;background:#fff;color:var(--ink);font:700 13px/1 var(--f-sans);padding:8px 12px;border-radius:999px;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.prod.oliy .size-badge{color:var(--magenta)}.prod.birinchi .size-badge{color:var(--sky)}
+.prod.img-fallback .size-badge{font-size:16px;padding:10px 14px}
+.prod .pic img{transition:transform .5s,opacity .25s}
+
+/* ---------- Dialogs (drawer + modal) ---------- */
+html.scroll-lock,html.scroll-lock body{overflow:hidden}
+dialog.dlg{border:0;padding:0;margin:0;background:#fff;color:var(--ink);max-width:none;max-height:none;overflow:hidden}
+dialog.dlg::backdrop{background:rgba(42,8,22,.55);backdrop-filter:blur(2px)}
+.dlg-in{display:flex;flex-direction:column;height:100%;max-height:inherit}
+.dlg-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dlg-title{font:500 24px/1.15 var(--f-display)}
+.dlg-close{all:unset;cursor:pointer;flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line)}
+.dlg-close:hover{border-color:var(--magenta);color:var(--magenta)}
+.dlg-close:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+.dlg-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:24px;display:grid;gap:24px;align-content:start}
+.dlg-foot{padding:16px 24px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.dlg-foot .btn{width:100%;justify-content:center}
+dialog.drawer{position:fixed;inset:0 0 0 auto;width:min(460px,100%);height:100%;max-height:100dvh}
+dialog.drawer[open]{animation:dr-in .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes dr-in{from{transform:translateX(100%)}}
+@keyframes sheet-in{from{transform:translateY(100%)}}
+@keyframes fade-in{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){dialog.dlg[open]{animation:none!important}}
+@media (max-width:640px){
+  dialog.drawer{inset:auto 0 0 0;width:100%;height:auto;max-height:88dvh;border-radius:16px 16px 0 0}
+  dialog.drawer[open]{animation-name:sheet-in}
+  dialog.drawer .dlg-top::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--line)}
+  dialog.drawer .dlg-top{position:relative;padding-top:24px}
+}
+.spec-head{display:flex;gap:16px;align-items:center;padding:16px;border-radius:4px;color:#fff}
+.spec-head.oliy{background:var(--magenta)}.spec-head.birinchi{background:var(--sky)}
+.spec-head img{width:72px;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.spec-head .label{color:rgba(255,255,255,.8)}
+.spec-name{font:500 22px/1.2 var(--f-display);margin-top:6px}
+.spec-group h3{font:600 12px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);margin-bottom:8px}
+.spec-group dl{margin:0;display:grid}
+.spec-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.spec-row dt{color:var(--muted)}
+.spec-row dd{margin:0;font-weight:600}
+
+/* form extras */
+.field textarea{font:400 16px/1.5 var(--f-sans);padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);width:100%;resize:vertical;min-height:88px}
+.field textarea:focus{border-color:var(--magenta);outline:none;box-shadow:0 0 0 3px rgba(174,25,95,.18)}
+.field label small{font-weight:400;color:var(--muted)}
+.field select{appearance:auto}

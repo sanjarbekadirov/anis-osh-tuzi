@@ -103,9 +103,10 @@
           <div class="sizes" role="group" data-i18n-aria="sizes.label"></div>
           <div class="acts">
             <a class="btn btn-white" href="#qayerdan" data-i18n="btn.where">Qayerdan olish</a>
+            <button class="btn btn-ghost" type="button" data-specs aria-haspopup="dialog" aria-controls="specs" data-i18n="btn.specs">Texnik xususiyatlar</button>
           </div>
         </div>
-        <div class="pic"><img src="img/pk-oliy.webp" alt="" width="448" height="640" loading="lazy" decoding="async"></div>
+        <div class="pic"><img src="img/pk-oliy.webp" alt="" width="448" height="640" loading="lazy" decoding="async"><span class="size-badge" aria-hidden="true"></span></div>
       </article>
       <article class="prod birinchi" data-product="birinchi">
         <div class="txt">
@@ -115,9 +116,10 @@
           <div class="sizes" role="group" data-i18n-aria="sizes.label"></div>
           <div class="acts">
             <a class="btn btn-white" href="#qayerdan" data-i18n="btn.where">Qayerdan olish</a>
+            <button class="btn btn-ghost" type="button" data-specs aria-haspopup="dialog" aria-controls="specs" data-i18n="btn.specs">Texnik xususiyatlar</button>
           </div>
         </div>
-        <div class="pic"><img src="img/pk-birinchi.webp" alt="" width="468" height="640" loading="lazy" decoding="async"></div>
+        <div class="pic"><img src="img/pk-birinchi.webp" alt="" width="468" height="640" loading="lazy" decoding="async"><span class="size-badge" aria-hidden="true"></span></div>
       </article>
     </div>
   </div>
@@ -205,12 +207,14 @@
         <div class="field"><label for="p-phone" data-i18n="form.phone">Telefon</label><input id="p-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998" required></div>
       </div>
       <div class="field"><label for="p-region" data-i18n="form.region">Viloyat</label><select id="p-region" name="region"></select></div>
+      <div class="field"><label for="p-sku" data-i18n="form.sku">Qaysi mahsulot qiziqtiradi?</label><select id="p-sku" name="sku"></select></div>
       <fieldset class="types">
         <legend data-i18n="form.type">Siz kimsiz?</legend>
         <label><input type="radio" name="type" value="diler" checked> <span data-i18n="type.diler">Diler</span></label>
         <label><input type="radio" name="type" value="dokon"> <span data-i18n="type.dokon">Do'kon</span></label>
         <label><input type="radio" name="type" value="restoran"> <span data-i18n="type.restoran">Restoran / oshxona</span></label>
       </fieldset>
+      <div class="field"><label for="p-comment"><span data-i18n="form.comment">Izoh</span> <small data-i18n="form.optional">ixtiyoriy</small></label><textarea id="p-comment" name="comment" rows="3" maxlength="600"></textarea></div>
       <button class="btn btn-primary" type="submit" data-i18n="form.submit">Ariza yuborish</button>
       <p class="form-note" id="formMsg" data-i18n="form.note"></p>
     </form>
@@ -218,6 +222,14 @@
   <div class="hexband" aria-hidden="true"></div>
 </section>
 </main>
+
+<dialog class="dlg drawer" id="specs" aria-labelledby="specsTitle">
+  <div class="dlg-in">
+    <div class="dlg-top"><h2 class="dlg-title" id="specsTitle">Texnik xususiyatlar</h2><button class="dlg-close" type="button" aria-label="Yopish"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dlg-body"></div>
+    <div class="dlg-foot"><button class="btn btn-primary" type="button" data-quote>Ulgurji narx so'rash</button></div>
+  </div>
+</dialog>
 
 <footer class="ftr dark band">
   <div class="in">
@@ -238,6 +250,7 @@
 <script src="data/recipes.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/dialog.js"></script>
 <script src="assets/js/products.js"></script>
 <script src="assets/js/recipes.js"></script>
 <script src="assets/js/form.js"></script>

@@ -99,6 +99,7 @@ window.SITE_CONFIG = {
         // TODO: aniq raqam, masalan "≥ 98,4 %"
         nacl: { uz: "O'z DSt talablariga muvofiq", ru: "Соответствует O‘z DSt" },
         iodine: { uz: "Kaliy yodat (KIO₃)", ru: "Йодат калия (KIO₃)" },
+        iodineContent: { uz: "O'z DSt talablariga muvofiq", ru: "Соответствует O‘z DSt" }, // TODO: masalan "40 ± 15 mg/kg"
         moisture: { uz: "", ru: "" },      // TODO: masalan "≤ 0,25 %"
         shelfLife: { uz: "", ru: "" },     // TODO: masalan "24 oy"
         packaging: { uz: "Polietilen paket", ru: "Полиэтиленовый пакет" }
@@ -112,6 +113,7 @@ window.SITE_CONFIG = {
       specs: {
         nacl: { uz: "O'z DSt talablariga muvofiq", ru: "Соответствует O‘z DSt" }, // TODO
         iodine: { uz: "Kaliy yodat (KIO₃)", ru: "Йодат калия (KIO₃)" },
+        iodineContent: { uz: "O'z DSt talablariga muvofiq", ru: "Соответствует O‘z DSt" }, // TODO: masalan "40 ± 15 mg/kg"
         moisture: { uz: "", ru: "" },      // TODO
         shelfLife: { uz: "", ru: "" },     // TODO
         packaging: { uz: "Polietilen paket", ru: "Полиэтиленовый пакет" }

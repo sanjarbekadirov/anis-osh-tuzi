@@ -1,23 +1,136 @@
-/* Mahsulot kartochkalari */
+/* Mahsulot kartochkalari: qadoq almashtirgich + texnik xususiyatlar drawer */
 (function () {
   "use strict";
-  var A = window.ANIS, t = A.t, el = A.el, P = (A.cfg.products || {});
+  var A = window.ANIS, t = A.t, L = A.L, el = A.el, P = (A.cfg.products || {});
+  var state = {}; // { oliy: "1", birinchi: "3" }
+  var drawer = document.getElementById("specs");
+  var drawerKey = null;
 
   document.querySelectorAll(".prod[data-product]").forEach(function (card) {
     var key = card.getAttribute("data-product"), p = P[key] || {};
     var sizes = p.sizes && p.sizes.length ? p.sizes : ["1"];
-    var size = sizes[0];
+    var images = p.images || {};
+    state[key] = sizes[0];
     var img = card.querySelector(".pic img"), desc = card.querySelector(".desc"), box = card.querySelector(".sizes");
+    var badge = card.querySelector(".pic .size-badge");
+    var fallback = images[sizes[0]] || img.getAttribute("src");
+
+    img.addEventListener("error", function () {
+      // 3 kg rasm topilmasa: 1 kg rasm + aniq hajm belgisi
+      if (img.getAttribute("src") !== fallback) { img.src = fallback; card.classList.add("img-fallback"); }
+    });
 
     function render() {
-      var d = t("desc." + key + "." + size) || t("desc." + key + ".1");
-      desc.textContent = d;
+      var size = state[key];
+      desc.textContent = t("desc." + key + "." + size) || t("desc." + key + ".1");
+      var src = images[size] || fallback;
+      if (img.getAttribute("src") !== src && !card.classList.contains("img-fallback")) img.src = src;
+      if (src === fallback) card.classList.remove("img-fallback");
       img.alt = t("alt.pack", { grade: t("grade." + key), size: size });
+      badge.textContent = size + " " + t("unit.kg");
+      card.setAttribute("data-size", size);
+
       box.textContent = "";
-      sizes.forEach(function (s) {
-        box.appendChild(el("span", { "class": "chip", text: s + " " + t("unit.kg") }));
-      });
+      if (sizes.length > 1) {
+        sizes.forEach(function (s) {
+          var b = el("button", { type: "button", "class": "chip", "aria-pressed": String(s === size), text: s + " " + t("unit.kg") });
+          b.addEventListener("click", function () {
+            if (state[key] === s) return;
+            state[key] = s;
+            card.classList.remove("img-fallback");
+            render();
+            box.querySelector('[aria-pressed="true"]').focus();
+          });
+          box.appendChild(b);
+        });
+      } else {
+        box.appendChild(el("span", { "class": "chip static", text: size + " " + t("unit.kg") }));
+      }
     }
     A.onRender(render);
+
+    var specsBtn = card.querySelector("[data-specs]");
+    if (specsBtn && drawer) specsBtn.addEventListener("click", function () {
+      drawerKey = key; fillDrawer(); A.dialog.open(drawer, specsBtn);
+    });
   });
+
+  /* ---------- drawer ---------- */
+  function row(label, value) {
+    value = (value || "").trim();
+    if (!value) return null;
+    return el("div", { "class": "spec-row" }, [el("dt", { text: label }), el("dd", { text: value })]);
+  }
+  function group(title, rows) {
+    rows = rows.filter(Boolean);
+    if (!rows.length) return null;
+    return el("section", { "class": "spec-group" }, [el("h3", { text: title }), el("dl", null, rows)]);
+  }
+  function skuOf(key) { return key + "-" + state[key]; }
+
+  function fillDrawer() {
+    if (!drawer || !drawerKey) return;
+    var key = drawerKey, p = P[key] || {}, s = p.specs || {}, size = state[key];
+    var body = drawer.querySelector(".dlg-body");
+    body.textContent = "";
+    drawer.querySelector(".dlg-title").textContent = t("dr.title");
+    drawer.querySelector(".dlg-close").setAttribute("aria-label", t("close"));
+    var img = (p.images || {})[size] || (p.images || {})[p.sizes ? p.sizes[0] : "1"];
+
+    body.appendChild(el("div", { "class": "spec-head " + key }, [
+      img ? el("img", { src: img, alt: "", width: 96, height: 132, decoding: "async" }) : null,
+      el("div", null, [
+        el("p", { "class": "label", text: t("product.name") }),
+        el("p", { "class": "spec-name", text: t("grade." + key) + " · " + size + " " + t("unit.kg") })
+      ])
+    ]));
+    [
+      group(t("dr.product"), [
+        row(t("dr.product"), t("product.name")),
+        row(t("dr.grade"), t("grade." + key)),
+        row(t("dr.weight"), size + " " + t("unit.kg"))
+      ]),
+      group(t("dr.quality"), [
+        row(t("dr.nacl"), L(s.nacl)),
+        row(t("dr.iodine"), L(s.iodine)),
+        row(t("dr.iodineNorm"), L(s.iodineContent)),
+        row(t("dr.moisture"), L(s.moisture)),
+        row(t("dr.shelfLife"), L(s.shelfLife)),
+        row(t("dr.packaging"), L(s.packaging))
+      ]),
+      group(t("dr.logistics"), [
+        row(t("dr.perBlock"), L((p.perBlock || {})[size])),
+        row(t("dr.barcode"), L((p.barcode || {})[size]))
+      ])
+    ].forEach(function (g) { if (g) body.appendChild(g); });
+    body.appendChild(el("p", { "class": "form-note", text: t("dr.more") }));
+
+    var q = drawer.querySelector("[data-quote]");
+    q.textContent = t("dr.quote");
+  }
+  A.onRender(function () { if (drawer && drawer.open) fillDrawer(); });
+
+  if (drawer) drawer.querySelector("[data-quote]").addEventListener("click", function () {
+    var sku = skuOf(drawerKey);
+    A.dialog.close(drawer, false);
+    if (A.prefillPartner) A.prefillPartner(sku);
+    var target = document.getElementById("hamkorlik");
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // dialog yopilganda brauzer fokusni tugmaga qaytaradi va sahifani suradi — shundan keyin scroll qilamiz
+    setTimeout(function () {
+      var n = document.getElementById("p-name");
+      if (n) n.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      // ba'zi brauzerlarda silliq scroll to'xtab qolsa — to'g'ridan-to'g'ri o'tamiz
+      setTimeout(function () {
+        if (Math.abs(target.getBoundingClientRect().top) > 120) target.scrollIntoView({ block: "start" });
+      }, 700);
+    }, 60);
+  });
+
+  A.productSkus = function () {
+    var out = [];
+    Object.keys(P).forEach(function (k) { (P[k].sizes || ["1"]).forEach(function (s) { out.push(k + "-" + s); }); });
+    return out;
+  };
 })();
