@@ -160,6 +160,8 @@
     });
     if (prevSel) sel.value = prevSel;
     renderStores();
+    var c = CFG.contacts || {}, tg = safeUrl(c.telegramLocator) || safeUrl(c.telegram), a = $("#whereTg");
+    if (a) { a.hidden = !tg; if (tg) a.href = tg; }
   });
 
   /* ---------- partner terms ---------- */

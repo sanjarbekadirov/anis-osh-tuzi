@@ -330,3 +330,41 @@ dialog.drawer[open]{animation:dr-in .3s cubic-bezier(.2,.8,.2,1)}
 .field textarea:focus{border-color:var(--magenta);outline:none;box-shadow:0 0 0 3px rgba(174,25,95,.18)}
 .field label small{font-weight:400;color:var(--muted)}
 .field select{appearance:auto}
+
+/* ---------- Stage 3: recipes modal, where-to-buy ---------- */
+button.rcard{all:unset;cursor:pointer;display:grid;gap:14px;align-content:start;color:var(--ink);border-radius:4px}
+button.rcard:focus-visible{outline:2px solid var(--magenta);outline-offset:4px}
+.rcard .im{display:block}
+.rcard .rtxt{display:grid;gap:6px}
+.rcard .rtitle{font:500 26px/1.15 var(--f-display)}
+.rcard .more{font:600 14px/1 var(--f-sans);color:var(--magenta);margin-top:4px}
+.rcard:hover .rtitle{color:var(--magenta)}
+dialog.modal{position:fixed;inset:0;margin:auto;width:min(760px,calc(100% - 32px));max-height:min(90dvh,900px);height:fit-content;border-radius:8px}
+dialog.modal .dlg-in{max-height:min(90dvh,900px)}
+dialog.modal[open]{animation:fade-in .25s ease-out}
+.r-hero{margin:-24px -24px 0;aspect-ratio:16/7;overflow:hidden;position:relative}
+.r-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.r-facts{margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.r-facts div{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 16px;display:flex;gap:8px;font-size:14px}
+.r-facts dt{color:var(--muted)}.r-facts dd{margin:0;font-weight:600}
+.r-cols{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px}
+.r-cols h3{font:600 12px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);margin-bottom:12px}
+.r-ing{list-style:none;margin:0;padding:0;display:grid}
+.r-ing li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.r-steps{margin:0;padding:0;list-style:none;counter-reset:st;display:grid;gap:14px}
+.r-steps li{counter-increment:st;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.55}
+.r-steps li::before{content:counter(st);width:28px;height:28px;display:grid;place-items:center;background:var(--magenta);color:#fff;clip-path:var(--pent);font:700 12px/1 var(--f-sans);padding-top:3px}
+.r-rec{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px;border-radius:4px;color:#fff}
+.r-rec.oliy{background:var(--magenta)}.r-rec.birinchi{background:var(--sky)}
+.r-rec .label{color:rgba(255,255,255,.8)}
+.r-rec b{font:500 22px/1.2 var(--f-display)}
+.tg-cta{margin-top:20px;display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:4px;background:#fff;border:1.5px solid var(--line);text-decoration:none;font-weight:600;color:var(--ink);transition:border-color .2s}
+.tg-cta svg{flex:none;color:#229ED9}
+.tg-cta:hover{border-color:#229ED9}
+@media (max-width:640px){
+  dialog.modal{inset:auto 0 0 0;margin:0;width:100%;max-height:92dvh;border-radius:16px 16px 0 0}
+  dialog.modal .dlg-in{max-height:92dvh}
+  dialog.modal[open]{animation:sheet-in .3s cubic-bezier(.2,.8,.2,1)}
+  .r-cols{grid-template-columns:1fr;gap:24px}
+  .r-hero{aspect-ratio:16/9}
+}
