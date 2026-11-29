@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /cloudflare-worker/
+
+Sitemap: https://sanjarbekadirov.github.io/anis-osh-tuzi/sitemap.xml
