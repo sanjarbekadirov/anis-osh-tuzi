@@ -1,0 +1,7 @@
+name = "anis-telegram-proxy"
+main = "telegram-proxy.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Vergul bilan bir nechta domen: "https://sanjarbekadirov.github.io,https://anis.uz"
+ALLOWED_ORIGIN = "https://sanjarbekadirov.github.io"

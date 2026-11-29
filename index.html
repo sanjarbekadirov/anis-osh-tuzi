@@ -216,13 +216,16 @@
         <label><input type="radio" name="type" value="restoran"> <span data-i18n="type.restoran">Restoran / oshxona</span></label>
       </fieldset>
       <div class="field"><label for="p-comment"><span data-i18n="form.comment">Izoh</span> <small data-i18n="form.optional">ixtiyoriy</small></label><textarea id="p-comment" name="comment" rows="3" maxlength="600"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="p-company-website" data-i18n="form.honeypot">Bu maydonni bo'sh qoldiring</label><input id="p-company-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
       <button class="btn btn-primary" type="submit" data-i18n="form.submit">Ariza yuborish</button>
-      <p class="form-note" id="formMsg" data-i18n="form.note"></p>
+      <p class="form-note" id="formMsg" aria-live="polite"></p>
     </form>
   </div>
   <div class="hexband" aria-hidden="true"></div>
 </section>
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog class="dlg modal" id="recipe" aria-labelledby="recipeTitle">
   <div class="dlg-in">
