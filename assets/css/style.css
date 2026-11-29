@@ -112,10 +112,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .prod.oliy .btn{color:var(--magenta)}
 .prod.birinchi .btn{color:var(--sky)}
 .prod .pic{position:relative}
-.prod .pic img{position:absolute;inset:24px 24px 24px 0;width:calc(100% - 24px);height:calc(100% - 48px);object-fit:contain;transform:rotate(4deg);filter:drop-shadow(0 22px 24px rgba(0,0,0,.35));transition:transform .5s}
+.prod .pic img{position:absolute;inset:24px 24px 24px 0;margin:auto;width:auto;height:auto;max-width:calc(100% - 24px);max-height:calc(100% - 48px);transform:rotate(4deg);filter:drop-shadow(0 22px 24px rgba(0,0,0,.35));transition:transform .5s}
 
 .prod.birinchi .pic img{transform:rotate(-3deg)}
-.prod:hover .pic img,.prod.birinchi:hover .pic img,.prod:focus-within .pic img{transform:rotate(0deg) scale(1.02)}
+.prod .pic img:hover,.prod.birinchi .pic img:hover{transform:rotate(0deg) scale(1.04)}
 @media (prefers-reduced-motion:reduce){.prod .pic img{transition:none}}
 
 /* ---------- Osh ---------- */
@@ -238,7 +238,7 @@ form h3{font:500 28px/1.1 var(--f-display)}
   .rcard:first-child .im{min-height:0;aspect-ratio:16/10}
   .prod{grid-template-columns:1fr;min-height:0}
   .prod .pic{height:300px}
-  .prod .pic img{inset:0 36px 32px 36px;width:calc(100% - 72px);height:calc(100% - 32px)}
+  .prod .pic img{inset:0 36px 32px 36px;max-width:calc(100% - 72px);max-height:calc(100% - 32px)}
 }
 @media (max-width:860px){
   .sec{padding-block:72px}
