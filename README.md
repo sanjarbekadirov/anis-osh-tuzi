@@ -8,7 +8,7 @@
 
 ## Ko'rish
 
-`index.html` ni brauzerda oching yoki GitHub Pages'da yoqing: Settings → Pages → Branch: `main` / root.
+Jonli sayt: https://sanjarbekadirov.github.io/anis-osh-tuzi/
 
 ## To'ldirilishi kerak
 
