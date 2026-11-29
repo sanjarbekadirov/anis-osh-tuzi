@@ -66,8 +66,11 @@ window.SITE_CONFIG = {
     halal: {
       issuer: "UKcert",
       number: "UQ-2026102423",
-      validUntil: { uz: "2029-yil oktabrgacha", ru: "до октября 2029 г." },
-      image: "img/halol-cert.webp"
+      validUntil: { uz: "23.10.2029 gacha", ru: "до 23.10.2029" },
+      image: "img/halol-cert.webp",
+      imageSize: [840, 1188],
+      pdf: "docs/anis-halol-sertifikati.pdf",
+      verifyUrl: "https://www.ukcertifications.org.uk/verify"
     },
     // TODO: sifat sertifikati. `number` bo'sh bo'lsa, kartochka yashiriladi.
     quality: {

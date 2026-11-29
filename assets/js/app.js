@@ -95,16 +95,26 @@
     var box = $("#certs"); if (!box) return;
     box.textContent = "";
     var c = CFG.certificates || {};
-    function card(img, alt, title, sub) {
+    function card(img, alt, title, sub, o) {
+      o = o || {};
+      var size = o.size || [420, 594];
+      var pic = el("img", { src: img, alt: alt, width: size[0], height: size[1], loading: "lazy", decoding: "async" });
+      var links = [];
+      if (o.pdf) links.push(el("a", { href: o.pdf, target: "_blank", rel: "noopener", text: t("cert.open") }));
+      if (safeUrl(o.verify)) links.push(el("a", { href: o.verify, target: "_blank", rel: "noopener", text: t("cert.verify") }));
       return el("figure", { "class": "cert cert-img" }, [
-        el("img", { src: img, alt: alt, width: 420, height: 576, loading: "lazy", decoding: "async" }),
-        el("figcaption", null, [el("b", { text: title }), sub ? el("small", { text: sub }) : null])
+        o.pdf ? el("a", { "class": "cert-pic", href: o.pdf, target: "_blank", rel: "noopener", "aria-label": title + " — " + t("cert.open") }, [pic]) : pic,
+        el("figcaption", null, [
+          el("b", { text: title }), sub ? el("small", { text: sub }) : null,
+          links.length ? el("span", { "class": "cert-links" }, links) : null
+        ])
       ]);
     }
     var count = 0;
     if (c.halal && c.halal.image) {
       box.appendChild(card(c.halal.image, t("cert.halalAlt"), t("cert.halal"),
-        [c.halal.issuer, c.halal.number ? "№ " + c.halal.number : "", L(c.halal.validUntil)].filter(Boolean).join(" · ")));
+        [c.halal.issuer, c.halal.number ? "№ " + c.halal.number : "", L(c.halal.validUntil)].filter(Boolean).join(" · "),
+        { size: c.halal.imageSize, pdf: c.halal.pdf, verify: c.halal.verifyUrl }));
       count++;
     }
     var q = c.quality || {};

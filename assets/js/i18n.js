@@ -78,6 +78,8 @@ window.I18N = {
     "cert.quality": "Sifat sertifikati",
     "cert.halalAlt": "«ANIS-PREMIUM-YAN» MChJ halol sertifikati, UKcert",
     "cert.qualityAlt": "Anis osh tuzi sifat sertifikati",
+    "cert.open": "To'liq hujjat (PDF)",
+    "cert.verify": "Haqiqiyligini tekshirish",
 
     "where.label": "Qayerdan olish",
     "where.title": "Viloyatingizni tanlang",
@@ -220,6 +222,8 @@ window.I18N = {
     "cert.quality": "Сертификат качества",
     "cert.halalAlt": "Сертификат халяль ООО «ANIS-PREMIUM-YAN», UKcert",
     "cert.qualityAlt": "Сертификат качества соли Anis",
+    "cert.open": "Документ полностью (PDF)",
+    "cert.verify": "Проверить подлинность",
 
     "where.label": "Где купить",
     "where.title": "Выберите регион",
