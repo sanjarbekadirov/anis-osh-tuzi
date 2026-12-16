@@ -20,7 +20,7 @@ window.SITE_CONFIG = {
   // Bo'sh massiv ([]) bo'lsa, raqamlar bloki saytda ko'rinmaydi.
   // `value` — faqat raqam (animatsiya uchun), `suffix` — undan keyingi belgi.
   stats: [
-    { value: 10, suffix: "+", label: { uz: "yillik tajriba", ru: "лет опыта" } },                 // TODO: TAXMINIY
+    { value: 20, suffix: "+", label: { uz: "yillik tajriba", ru: "лет опыта" } },                 // YouTube videodagi «20 yillik tajriba» bo'yicha
     { value: 20000, suffix: " t", label: { uz: "yiliga ishlab chiqarish", ru: "производство в год" } }, // TODO: TAXMINIY
     { value: 14, suffix: "", label: { uz: "viloyatga yetkaziladi", ru: "регионов поставок" } },    // TODO: TAXMINIY
     { value: 150, suffix: "+", label: { uz: "diler va savdo nuqtasi", ru: "дилеров и точек продаж" } } // TODO: TAXMINIY
