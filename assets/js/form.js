@@ -133,4 +133,12 @@
     }).then(function () { clearTimeout(timer); setBusy(false); });
   });
   m.dataset.state = "idle";
+
+  // Boshqa sahifadan «Ulgurji narx so'rash» bilan kelinganda (hamkorlik.html?sku=birinchi-3) mahsulotni belgilaymiz
+  var urlSku = (location.search.match(/[?&]sku=([a-z0-9-]+)/) || [])[1], prefilled = false;
+  A.onRender(function () {
+    if (prefilled || !urlSku) return;
+    prefilled = true;
+    A.prefillPartner(urlSku);
+  });
 })();

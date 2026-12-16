@@ -16,6 +16,23 @@ window.SITE_CONFIG = {
   // Bo'sh bo'lsa, forma arizani yubormaydi va foydalanuvchiga aloqa ma'lumotlarini ko'rsatadi.
   TELEGRAM_PROXY_URL: "",
 
+  // ⚠️ TAXMINIY RAQAMLAR — saytni serverga chiqarishdan oldin haqiqiylari bilan almashtiring!
+  // Bo'sh massiv ([]) bo'lsa, raqamlar bloki saytda ko'rinmaydi.
+  // `value` — faqat raqam (animatsiya uchun), `suffix` — undan keyingi belgi.
+  stats: [
+    { value: 10, suffix: "+", label: { uz: "yillik tajriba", ru: "лет опыта" } },                 // TODO: TAXMINIY
+    { value: 20000, suffix: " t", label: { uz: "yiliga ishlab chiqarish", ru: "производство в год" } }, // TODO: TAXMINIY
+    { value: 14, suffix: "", label: { uz: "viloyatga yetkaziladi", ru: "регионов поставок" } },    // TODO: TAXMINIY
+    { value: 150, suffix: "+", label: { uz: "diler va savdo nuqtasi", ru: "дилеров и точек продаж" } } // TODO: TAXMINIY
+  ],
+
+  // Zavod videosi. `src` bo'sh bo'lsa, video o'rniga `poster` rasm ko'rsatiladi.
+  // TODO: video faylni "media/zavod.mp4" ga qo'ying (H.264, 1080p, ovozsiz, 20–40 soniya, ≤ 15 MB).
+  video: {
+    src: "",
+    poster: "img/chef.webp"
+  },
+
   company: {
     legalName: "«ANIS-PREMIUM-YAN» MChJ",
     legalNameRu: "ООО «ANIS-PREMIUM-YAN»"

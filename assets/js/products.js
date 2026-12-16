@@ -68,23 +68,10 @@
   }
   function skuOf(key) { return key + "-" + state[key]; }
 
-  function fillDrawer() {
-    if (!drawer || !drawerKey) return;
-    var key = drawerKey, p = P[key] || {}, s = p.specs || {}, size = state[key];
-    var body = drawer.querySelector(".dlg-body");
-    body.textContent = "";
-    drawer.querySelector(".dlg-title").textContent = t("dr.title");
-    drawer.querySelector(".dlg-close").setAttribute("aria-label", t("close"));
-    var img = (p.images || {})[size] || (p.images || {})[p.sizes ? p.sizes[0] : "1"];
-
-    body.appendChild(el("div", { "class": "spec-head " + key }, [
-      img ? el("img", { src: img, alt: "", width: 96, height: 132, decoding: "async" }) : null,
-      el("div", null, [
-        el("p", { "class": "label", text: t("product.name") }),
-        el("p", { "class": "spec-name", text: t("grade." + key) + " · " + size + " " + t("unit.kg") })
-      ])
-    ]));
-    [
+  // Texnik pasport guruhlari (drawer va mahsulot sahifasi uchun umumiy). Bo'sh qatorlar chiqmaydi.
+  A.buildSpecs = function (key, size) {
+    var p = P[key] || {}, s = p.specs || {};
+    return [
       group(t("dr.product"), [
         row(t("dr.product"), t("product.name")),
         row(t("dr.grade"), t("grade." + key)),
@@ -102,7 +89,39 @@
         row(t("dr.perBlock"), L((p.perBlock || {})[size])),
         row(t("dr.barcode"), L((p.barcode || {})[size]))
       ])
-    ].forEach(function (g) { if (g) body.appendChild(g); });
+    ].filter(Boolean);
+  };
+  // Ulgurji so'rov: forma shu sahifada bo'lsa — unga o'tamiz, bo'lmasa hamkorlik sahifasiga
+  A.requestQuote = function (sku) {
+    var target = document.getElementById("ariza");
+    if (!target || !document.getElementById("partnerForm")) { location.href = "hamkorlik.html?sku=" + encodeURIComponent(sku) + "#ariza"; return; }
+    if (A.prefillPartner) A.prefillPartner(sku);
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(function () {
+      var n = document.getElementById("p-name");
+      if (n) n.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      setTimeout(function () { if (Math.abs(target.getBoundingClientRect().top) > 120) target.scrollIntoView({ block: "start" }); }, 700);
+    }, 60);
+  };
+
+  function fillDrawer() {
+    if (!drawer || !drawerKey) return;
+    var key = drawerKey, p = P[key] || {}, s = p.specs || {}, size = state[key];
+    var body = drawer.querySelector(".dlg-body");
+    body.textContent = "";
+    drawer.querySelector(".dlg-title").textContent = t("dr.title");
+    drawer.querySelector(".dlg-close").setAttribute("aria-label", t("close"));
+    var img = (p.images || {})[size] || (p.images || {})[p.sizes ? p.sizes[0] : "1"];
+
+    body.appendChild(el("div", { "class": "spec-head " + key }, [
+      img ? el("img", { src: img, alt: "", width: 96, height: 132, decoding: "async" }) : null,
+      el("div", null, [
+        el("p", { "class": "label", text: t("product.name") }),
+        el("p", { "class": "spec-name", text: t("grade." + key) + " · " + size + " " + t("unit.kg") })
+      ])
+    ]));
+    A.buildSpecs(key, size).forEach(function (g) { body.appendChild(g); });
     body.appendChild(el("p", { "class": "form-note", text: t("dr.more") }));
 
     var q = drawer.querySelector("[data-quote]");
@@ -113,19 +132,7 @@
   if (drawer) drawer.querySelector("[data-quote]").addEventListener("click", function () {
     var sku = skuOf(drawerKey);
     A.dialog.close(drawer, false);
-    if (A.prefillPartner) A.prefillPartner(sku);
-    var target = document.getElementById("hamkorlik");
-    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // dialog yopilganda brauzer fokusni tugmaga qaytaradi va sahifani suradi — shundan keyin scroll qilamiz
-    setTimeout(function () {
-      var n = document.getElementById("p-name");
-      if (n) n.focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      // ba'zi brauzerlarda silliq scroll to'xtab qolsa — to'g'ridan-to'g'ri o'tamiz
-      setTimeout(function () {
-        if (Math.abs(target.getBoundingClientRect().top) > 120) target.scrollIntoView({ block: "start" });
-      }, 700);
-    }, 60);
+    A.requestQuote(sku);
   });
 
   A.productSkus = function () {

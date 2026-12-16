@@ -1,6 +1,6 @@
 # Anis osh tuzi — sayt
 
-«Anis» osh tuzi brendi uchun bir sahifali sayt (UZ / RU). Build kerak emas — oddiy statik fayllar, GitHub Pages'da ishlaydi.
+«Anis» osh tuzi brendi uchun ko'p sahifali sayt (UZ / RU). Build kerak emas — oddiy statik fayllar, GitHub Pages'da ishlaydi.
 
 Jonli sayt: https://sanjarbekadirov.github.io/anis-osh-tuzi/
 
@@ -8,13 +8,33 @@ Jonli sayt: https://sanjarbekadirov.github.io/anis-osh-tuzi/
 
 | Fayl | Nima uchun |
 |---|---|
-| `index.html` | Sahifa markupi |
+> ⚠️ **Chiqarishdan oldin:** `data/site-config.js` dagi `stats` raqamlari TAXMINIY. Haqiqiylari bilan almashtirmasdan `main`'ga qo'shmang.
+
+### Sahifalar
+
+| Fayl | Sahifa |
+|---|---|
+| `index.html` | Bosh sahifa |
+| `biz-haqimizda.html` | Kompaniya |
+| `mahsulotlar.html` | Mahsulotlar katalogi va solishtirish |
+| `oliy-nav.html`, `birinchi-nav.html` | Mahsulot sahifalari (`#3kg` — 3 kg qadoq bilan ochiladi) |
+| `sifat.html` | Sifat jarayoni va sertifikatlar |
+| `hamkorlik.html` | Hamkorlar uchun + ariza formasi (`?sku=birinchi-3` — mahsulotni oldindan tanlaydi) |
+| `retseptlar.html`, `qayerdan-olish.html`, `aloqa.html` | Retseptlar, savdo nuqtalari, kontaktlar |
+
+Header, footer va dialoglar barcha sahifalarga `assets/js/layout.js` dan qo'yiladi — menyuni faqat shu yerda o'zgartiring.
+
+### Fayllar
+
+| Fayl | Nima uchun |
+|---|---|
 | `data/site-config.js` | **Barcha tahrirlanadigan ma'lumot**: kontaktlar, texnologiya, sertifikatlar, B2B shartlar, texnik pasport, viloyatlar, do'konlar, `TELEGRAM_PROXY_URL` |
 | `data/recipes.js` | Retseptlar (UZ / RU) |
-| `assets/js/i18n.js` | Interfeys matnlari (UZ / RU) |
+| `assets/js/i18n.js`, `assets/js/i18n-pages.js` | Interfeys va sahifa matnlari (UZ / RU) |
 | `assets/js/*.js` | Mantiq: til, mahsulotlar + drawer, retsept modali, forma |
 | `assets/css/style.css` | Uslublar |
 | `img/` | Rasmlar (WebP) |
+| `media/` | Zavod videosi (`zavod.mp4`, config'dagi `video.src`) |
 | `cloudflare-worker/` | Arizani Telegram'ga yuboruvchi proksi (alohida deploy qilinadi) |
 | `DESIGN.md` | Ranglar, shriftlar, guidebook qoidalari |
 

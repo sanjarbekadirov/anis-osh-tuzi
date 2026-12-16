@@ -52,8 +52,9 @@
       n.textContent = v; n.hidden = !v;
     });
     document.documentElement.lang = lang;
-    document.title = t("meta.title");
-    var md = $('meta[name="description"]'); if (md) md.setAttribute("content", t("meta.desc"));
+    var page = document.body.getAttribute("data-page") || "home";
+    document.title = t("meta." + page + ".title") || t("meta.title");
+    if (page === "home") { var md = $('meta[name="description"]'); if (md) md.setAttribute("content", t("meta.desc")); }
     $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
   }
   function setLang(l, save) {
@@ -64,7 +65,7 @@
   }
   function initialLang() {
     var q = (location.search.match(/[?&]lang=(uz|ru)/) || [])[1];
-    if (q) return q;
+    if (q) { try { localStorage.setItem("anis-lang", q); } catch (e) {} return q; }
     try { var s = localStorage.getItem("anis-lang"); if (s) return s; } catch (e) {}
     return "uz";
   }
@@ -167,7 +168,7 @@
     $("#storeEmpty").hidden = !!list.length;
   }
   onRender(function () {
-    var box = $("#regions"), sel = $("#p-region"); if (!box) return;
+    var box = $("#regions"), sel = $("#p-region") || document.createElement("select"); if (!box) return;
     var regions = CFG.regions || [];
     if (!currentRegion) {
       var withStores = regions.filter(function (r) { return storesFor(r.id).length; })[0];
@@ -222,6 +223,83 @@
     $("#ftrSocial").hidden = !so.children.length;
     var co = CFG.company || {};
     $("#legal").textContent = "© " + new Date().getFullYear() + " " + (lang === "ru" ? (co.legalNameRu || co.legalName) : co.legalName);
+  });
+
+  /* ---------- header phone ---------- */
+  onRender(function () {
+    var a = $("#hdrPhone"), c = CFG.contacts || {}, tel = telHref(c.phone);
+    if (!a) return;
+    a.hidden = !tel; if (tel) { a.href = tel; a.textContent = c.phone; }
+  });
+
+  /* ---------- contact cards (aloqa, kompaniya sahifalari) ---------- */
+  onRender(function () {
+    var box = $("#contactCards"); if (!box) return;
+    var c = CFG.contacts || {}, co = CFG.company || {}, short = box.getAttribute("data-mode") === "short";
+    box.textContent = "";
+    function card(title, kids) { kids = kids.filter(Boolean); if (!kids.length) return; box.appendChild(el("div", { "class": "c-card" }, [el("h3", { text: title })].concat(kids))); }
+    var addr = L(c.address) + ((c.house || "").trim() ? ", " + t("ftr.house", { n: c.house.trim() }) : "");
+    var map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((c.house ? "Hamkorlik " + c.house + ", " : "Hamkorlik ko'chasi, ") + "Yangiyer, Uzbekistan");
+    card(t("c.address"), [addr ? el("p", { text: addr }) : null, addr ? el("a", { href: map, target: "_blank", rel: "noopener", text: t("c.map") + " →" }) : null]);
+    card(t("c.legal"), [el("p", { text: lang === "ru" ? (co.legalNameRu || co.legalName) : co.legalName })]);
+    if (short) return;
+    var tel = telHref(c.phone);
+    card(t("c.phone"), [tel ? el("a", { "class": "big", href: tel, text: c.phone }) : null]);
+    card(t("c.hours"), [L(c.hours) ? el("p", { text: L(c.hours) }) : null]);
+    card(t("c.social"), [["Instagram", c.instagram], ["Telegram", c.telegram]].map(function (p) {
+      var u = safeUrl(p[1]); return u ? el("a", { href: u, target: "_blank", rel: "noopener", text: p[0] + " →" }) : null;
+    }));
+  });
+
+  /* ---------- stats (raqamlar) ---------- */
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0"); }
+  onRender(function () {
+    $$("[data-stats]").forEach(function (box) {
+      var list = (CFG.stats || []).filter(function (x) { return x && x.value != null && L(x.label); });
+      var sec = box.closest("section") || box;
+      sec.hidden = !list.length;
+      box.textContent = "";
+      list.forEach(function (x) {
+        var num = el("span", { "class": "stat-n", "data-to": x.value, text: box.dataset.done ? fmt(x.value) : "0" });
+        box.appendChild(el("div", { "class": "stat" }, [
+          el("p", { "class": "stat-v" }, [num, x.suffix ? el("span", { "class": "stat-s", text: x.suffix }) : null]),
+          el("p", { "class": "stat-l", text: L(x.label) })
+        ]));
+      });
+      if (box.dataset.done) return;
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function run() {
+        box.dataset.done = "1";
+        $$(".stat-n", box).forEach(function (n) {
+          var to = +n.getAttribute("data-to");
+          if (reduce) { n.textContent = fmt(to); return; }
+          var t0 = null;
+          function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1400); n.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); }
+          requestAnimationFrame(step);
+        });
+      }
+      if (!("IntersectionObserver" in window)) return run();
+      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); run(); } }, { threshold: .3 });
+      io.observe(box);
+    });
+  });
+
+  /* ---------- video (zavod) ---------- */
+  onRender(function () {
+    var v = CFG.video || {};
+    $$("[data-video]").forEach(function (box) {
+      if (box.dataset.ready) return; box.dataset.ready = "1";
+      var bg = box.hasAttribute("data-bg");
+      if (v.src) {
+        var vid = el("video", { src: v.src, poster: v.poster || null, playsinline: "", preload: "metadata", "aria-label": t("home.video") });
+        if (bg) { vid.muted = true; vid.loop = true; vid.autoplay = true; vid.setAttribute("muted", ""); vid.setAttribute("aria-hidden", "true"); }
+        else vid.controls = true;
+        if (bg && matchMedia("(prefers-reduced-motion: reduce)").matches) vid.autoplay = false;
+        box.appendChild(vid);
+      } else if (v.poster) {
+        box.appendChild(el("img", { src: v.poster, alt: bg ? "" : t("home.video"), decoding: "async", width: 800, height: 1000 }));
+      }
+    });
   });
 
   /* ---------- crystal canvas ---------- */
