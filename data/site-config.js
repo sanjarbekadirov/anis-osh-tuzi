@@ -26,11 +26,13 @@ window.SITE_CONFIG = {
     { value: 150, suffix: "+", label: { uz: "diler va savdo nuqtasi", ru: "дилеров и точек продаж" } } // TODO: TAXMINIY
   ],
 
-  // Zavod videosi. `src` bo'sh bo'lsa, video o'rniga `poster` rasm ko'rsatiladi.
-  // TODO: video faylni "media/zavod.mp4" ga qo'ying (H.264, 1080p, ovozsiz, 20–40 soniya, ≤ 15 MB).
+  // Zavod videolari (media/ papkasida). `bg` — bosh sahifa fonidagi ovozsiz halqa,
+  // `full` — Kompaniya sahifasidagi to'liq video. Fayl bo'lmasa, poster rasm ko'rsatiladi.
   video: {
-    src: "",
-    poster: "img/chef.webp"
+    bg: "media/zavod-fon.mp4",
+    bgPoster: "img/fon-poster.webp",
+    full: "media/zavod.mp4",
+    poster: "img/video-poster.webp"
   },
 
   company: {

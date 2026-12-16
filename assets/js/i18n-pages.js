@@ -150,6 +150,10 @@
       "c.b2b": "Ulgurji va dilerlik bo'yicha",
       "c.b2b.text": "Hamkorlik arizasini qoldiring — savdo bo'limi o'zi bog'lanadi.",
 
+      "img.packing": "Anis korxonasida ishchilar tayyor paketlarni qadoqlamoqda",
+      "img.worker": "Ishchi Anis paketlarini tekshirmoqda",
+      "img.sieve": "Tozalangan tuz elakdan o'tmoqda",
+
       /* footer */
       "ftr.company": "Kompaniya",
       "ftr.products": "Mahsulotlar",
@@ -295,6 +299,10 @@
       "c.map": "Открыть на карте",
       "c.b2b": "Опт и дилерство",
       "c.b2b.text": "Оставьте заявку на сотрудничество — отдел продаж свяжется с вами.",
+
+      "img.packing": "Сотрудники фасуют готовые пачки на предприятии Anis",
+      "img.worker": "Сотрудник проверяет пачки Anis",
+      "img.sieve": "Очищенная соль проходит через сито",
 
       "ftr.company": "Компания",
       "ftr.products": "Продукция",
