@@ -34,7 +34,7 @@ Header, footer va dialoglar barcha sahifalarga `assets/js/layout.js` dan qo'yila
 | `assets/js/*.js` | Mantiq: til, mahsulotlar + drawer, retsept modali, forma |
 | `assets/css/style.css` | Uslublar |
 | `img/` | Rasmlar (WebP) |
-| `media/` | Zavod videosi (`zavod.mp4`, config'dagi `video.src`) |
+| `media/` | Bosh sahifa fon videosi (`zavod-fon.mp4`); to'liq video YouTube'da (`video.youtube`) |
 | `cloudflare-worker/` | Arizani Telegram'ga yuboruvchi proksi (alohida deploy qilinadi) |
 | `DESIGN.md` | Ranglar, shriftlar, guidebook qoidalari |
 

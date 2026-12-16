@@ -291,6 +291,24 @@
       if (box.dataset.ready) return; box.dataset.ready = "1";
       var bg = box.hasAttribute("data-bg");
       var src = bg ? v.bg : v.full, poster = bg ? (v.bgPoster || v.poster) : v.poster;
+      var yt = !bg && /^[\w-]{11}$/.test(v.youtube || "") ? v.youtube : "";
+      if (yt) {
+        // YouTube faqat «play» bosilganda yuklanadi (sahifa yengil qoladi, cookie'siz rejim)
+        var btn = el("button", { type: "button", "class": "yt-facade", "aria-label": t("video.play") }, [
+          el("img", { src: poster || ("https://i.ytimg.com/vi/" + yt + "/hqdefault.jpg"), alt: "", width: 1600, height: 900, loading: "lazy", decoding: "async" }),
+          el("span", { "class": "yt-play", "aria-hidden": "true", html: '<svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#AE195F"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>' })
+        ]);
+        btn.addEventListener("click", function () {
+          var f = el("iframe", {
+            src: "https://www.youtube-nocookie.com/embed/" + yt + "?autoplay=1&rel=0&playsinline=1&hl=" + lang,
+            title: t("home.video"), allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "",
+            referrerpolicy: "strict-origin-when-cross-origin"
+          });
+          box.textContent = ""; box.appendChild(f); f.focus();
+        });
+        box.appendChild(btn);
+        return;
+      }
       var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       var saveData = !!(navigator.connection && navigator.connection.saveData);
       if (src && !(bg && (reduce || saveData))) {

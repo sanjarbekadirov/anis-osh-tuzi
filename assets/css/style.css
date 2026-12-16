@@ -600,3 +600,14 @@ a.tile:hover .arrow{transform:translateX(4px)}
 
 /* Sarlavha shrifti: Tenor Sans (lotin + kirill, bitta og'irlik — 400) */
 
+
+/* YouTube: rasm + play tugmasi, bosilganda pleer yuklanadi */
+.yt-facade{all:unset;position:relative;display:block;width:100%;height:100%;cursor:pointer}
+.yt-facade img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-facade::after{content:"";position:absolute;inset:0;background:rgba(42,8,22,.25);transition:background .2s}
+.yt-facade:hover::after{background:rgba(42,8,22,.1)}
+.yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1.3);z-index:1;transition:transform .2s;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
+.yt-facade:hover .yt-play{transform:translate(-50%,-50%) scale(1.45)}
+.yt-facade:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.video-box iframe{width:100%;height:100%;border:0;display:block}
+@media (prefers-reduced-motion:reduce){.yt-play,.yt-facade::after{transition:none}}

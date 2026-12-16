@@ -31,7 +31,9 @@ window.SITE_CONFIG = {
   video: {
     bg: "media/zavod-fon.mp4",
     bgPoster: "img/fon-poster.webp",
-    full: "media/zavod.mp4",
+    // Kompaniya sahifasidagi to'liq video YouTube'dan (faqat ID). Bo'sh bo'lsa, `full` fayl ishlatiladi.
+    youtube: "D4JuOUuOZ3I",
+    full: "",
     poster: "img/video-poster.webp"
   },
 
