@@ -597,3 +597,7 @@ a.tile:hover .arrow{transform:translateX(4px)}
   .note-band .in{flex-direction:column}
 }
 @media (max-width:860px){.pd-pic img{inset:32px;width:calc(100% - 64px);height:calc(100% - 64px)}}
+
+/* Fahkwang'da kirill harflari yo'q — rus tilida sarlavhalar Montserrat bilan terladi */
+html[lang="ru"]{--f-display:"Montserrat","Inter Tight","Helvetica Neue",Arial,sans-serif}
+html[lang="ru"] .h1,html[lang="ru"] .h2,html[lang="ru"] .hero h1{letter-spacing:-.03em}

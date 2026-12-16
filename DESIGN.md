@@ -21,6 +21,7 @@ Sayt bitta yorug' mavzuda (dark mode yo'q). To'q bo'limlar ataylab ishlatiladi.
 
 ## Tipografiya
 - Display: **Fahkwang** 500 (medium) / 700 (bold) — guidebook faqat shu ikki og'irlikni ko'rsatadi. Barcha sarlavhalar.
+- RU sarlavhalari: Fahkwang'da kirill harflari yo'q, shuning uchun rus tilida sarlavhalar **Montserrat** 500 bilan teriladi (`html[lang="ru"]`).
 - Matn va UI: **Helvetica Now Display** (brendbuk; litsenziya olinguncha **Inter Tight**), zaxira Arial (guidebook ruxsat beradi).
 - Ziddiyat: guidebook korporativ shrift faqat Fahkwang deydi, brendbuk matn uchun Helvetica Now'ni ko'rsatadi. Hozircha matn Helvetica uslubida — brend jamoasi bilan aniqlashtirish kerak.
 - Shkala (desktop): 88 / 56 / 40 / 28 / 20 / 17 / 14 / 12 px. Matn 17px, qator 1.6.
