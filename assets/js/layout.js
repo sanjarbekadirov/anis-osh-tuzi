@@ -5,6 +5,7 @@
  */
 (function () {
   "use strict";
+  if (document.getElementById("hdr")) return; // tools/build.py oldindan yozib qo'ygan
   var page = document.body.getAttribute("data-page") || "home";
 
   var MAIN = [
@@ -38,7 +39,7 @@
         '<a class="hdr-phone" id="hdrPhone" hidden></a>' + LANG +
       '</div></div>' +
       '<div class="hdr-main band"><div class="in">' +
-        '<a class="logo" href="index.html" data-i18n-aria="logo.home"><img src="img/logo.jpg" alt="Anis osh tuzi" width="99" height="34"></a>' +
+        '<a class="logo" href="index.html" data-i18n-aria="logo.home"><img src="img/logo.webp" alt="Anis osh tuzi" width="102" height="34"></a>' +
         '<button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav" data-i18n-aria="menu.open"><span></span></button>' +
         '<nav class="nav" id="nav" data-i18n-aria="nav.label">' +
           MAIN.map(function (i) { return link(i); }).join("") +
@@ -63,7 +64,7 @@
   var footer =
     '<footer class="ftr dark band"><div class="in">' +
       '<div class="top">' +
-        '<div><img class="inv" src="img/logo.jpg" alt="Anis osh tuzi" width="116" height="40" loading="lazy" decoding="async"><p class="slogan" data-i18n="ftr.slogan"></p></div>' +
+        '<div><img class="inv" src="img/logo-oq.webp" alt="Anis osh tuzi" width="120" height="40" loading="lazy" decoding="async"><p class="slogan" data-i18n="ftr.slogan"></p></div>' +
         col("ftr.company", [["biz-haqimizda.html", "nav.about"], ["sifat.html", "nav.quality"], ["retseptlar.html", "nav.recipes"]]) +
         col("ftr.products", [["oliy-nav.html", "grade.oliy"], ["birinchi-nav.html", "grade.birinchi"], ["mahsulotlar.html", "nav.products"]]) +
         col("ftr.partners", [["hamkorlik.html", "nav.partner"], ["qayerdan-olish.html", "nav.where"], ["aloqa.html", "nav.contact"]]) +

@@ -168,14 +168,13 @@
     $("#storeEmpty").hidden = !!list.length;
   }
   onRender(function () {
-    var box = $("#regions"), sel = $("#p-region") || document.createElement("select"); if (!box) return;
+    var box = $("#regions"); if (!box) return;
     var regions = CFG.regions || [];
     if (!currentRegion) {
       var withStores = regions.filter(function (r) { return storesFor(r.id).length; })[0];
       currentRegion = (withStores || regions[0] || {}).id;
     }
     box.textContent = "";
-    var prevSel = sel.value; sel.textContent = "";
     regions.forEach(function (r) {
       var n = storesFor(r.id).length;
       var b = el("button", { type: "button", "aria-pressed": String(r.id === currentRegion) }, [L(r), n ? el("span", { "class": "cnt", text: String(n) }) : null]);
@@ -185,12 +184,20 @@
         renderStores();
       });
       box.appendChild(b);
-      sel.appendChild(el("option", { value: r.id, text: L(r) }));
     });
-    if (prevSel) sel.value = prevSel;
     renderStores();
     var c = CFG.contacts || {}, tg = safeUrl(c.telegramLocator) || safeUrl(c.telegram), a = $("#whereTg");
     if (a) { a.hidden = !tg; if (tg) a.href = tg; }
+  });
+
+  /* ---------- hamkorlik formasi: viloyatlar ---------- */
+  onRender(function () {
+    var sel = $("#p-region"); if (!sel) return;
+    var prev = sel.value || (location.search.match(/[?&]region=([a-z-]+)/) || [])[1] || "toshkent-sh";
+    sel.textContent = "";
+    (CFG.regions || []).forEach(function (r) { sel.appendChild(el("option", { value: r.id, text: L(r) })); });
+    sel.value = prev;
+    if (sel.selectedIndex < 0) sel.selectedIndex = 0;
   });
 
   /* ---------- partner terms ---------- */

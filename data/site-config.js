@@ -46,7 +46,7 @@ window.SITE_CONFIG = {
     // TODO: asosiy telefon, format: "+998 90 123 45 67"
     phone: "",
     address: {
-      uz: "Sirdaryo viloyati, Yangiyer shahri, Hamkorlik ko'chasi",
+      uz: "Sirdaryo viloyati, Yangiyer shahri, Hamkorlik ko‘chasi",
       ru: "Сырдарьинская область, г. Янгиер, ул. Хамкорлик"
     },
     // TODO: uy raqami (halol sertifikatida «1, 32» deb yozilgan — aniqlashtiring)
@@ -73,12 +73,12 @@ window.SITE_CONFIG = {
       ru: "Промытая соль сушится, очищается и доводится до одного помола, поэтому равномерно растворяется в блюде."
     },
     iodine: {
-      uz: "Tuzga yod qo'shiladi. Yod qalqonsimon bez uchun kerak, organizm uni o'zi ishlab chiqarmaydi.",
+      uz: "Tuzga yod qo‘shiladi. Yod qalqonsimon bez uchun kerak, organizm uni o‘zi ishlab chiqarmaydi.",
       ru: "Соль обогащается йодом. Он нужен щитовидной железе, а организм не вырабатывает его сам."
     },
-    // TODO: aniq me'yor, masalan { uz: "Yod miqdori: 40 ± 15 mg/kg (O'z DSt ...)", ru: "..." }
+    // TODO: aniq me'yor, masalan { uz: "Yod miqdori: 40 ± 15 mg/kg (O‘z DSt ...)", ru: "..." }
     iodineNorm: {
-      uz: "Yod miqdori O'z DSt talablariga muvofiq.",
+      uz: "Yod miqdori O‘z DSt talablariga muvofiq.",
       ru: "Содержание йода соответствует требованиям O‘z DSt."
     }
   },
@@ -96,7 +96,7 @@ window.SITE_CONFIG = {
     },
     // TODO: sifat sertifikati. `number` bo'sh bo'lsa, kartochka yashiriladi.
     quality: {
-      standard: "",          // masalan "O'z DSt 1103" yoki "GOST R 51574"
+      standard: "",          // masalan "O‘z DSt 1103" yoki "GOST R 51574"
       number: "",            // sertifikat raqami
       validUntil: { uz: "", ru: "" },
       image: ""              // masalan "img/sifat-sertifikati.webp"
@@ -122,9 +122,9 @@ window.SITE_CONFIG = {
       images: { "1": "img/pk-oliy.webp" },
       specs: {
         // TODO: aniq raqam, masalan "≥ 98,4 %"
-        nacl: { uz: "O'z DSt talablariga muvofiq", ru: "Соответствует O‘z DSt" },
+        nacl: { uz: "O‘z DSt talablariga muvofiq", ru: "Соответствует O‘z DSt" },
         iodine: { uz: "Kaliy yodat (KIO₃)", ru: "Йодат калия (KIO₃)" },
-        iodineContent: { uz: "O'z DSt talablariga muvofiq", ru: "Соответствует O‘z DSt" }, // TODO: masalan "40 ± 15 mg/kg"
+        iodineContent: { uz: "O‘z DSt talablariga muvofiq", ru: "Соответствует O‘z DSt" }, // TODO: masalan "40 ± 15 mg/kg"
         moisture: { uz: "", ru: "" },      // TODO: masalan "≤ 0,25 %"
         shelfLife: { uz: "", ru: "" },     // TODO: masalan "24 oy"
         packaging: { uz: "Polietilen paket", ru: "Полиэтиленовый пакет" }
@@ -136,9 +136,9 @@ window.SITE_CONFIG = {
       sizes: ["1", "3"],
       images: { "1": "img/pk-birinchi.webp", "3": "img/pk-birinchi-3kg.webp" },
       specs: {
-        nacl: { uz: "O'z DSt talablariga muvofiq", ru: "Соответствует O‘z DSt" }, // TODO
+        nacl: { uz: "O‘z DSt talablariga muvofiq", ru: "Соответствует O‘z DSt" }, // TODO
         iodine: { uz: "Kaliy yodat (KIO₃)", ru: "Йодат калия (KIO₃)" },
-        iodineContent: { uz: "O'z DSt talablariga muvofiq", ru: "Соответствует O‘z DSt" }, // TODO: masalan "40 ± 15 mg/kg"
+        iodineContent: { uz: "O‘z DSt talablariga muvofiq", ru: "Соответствует O‘z DSt" }, // TODO: masalan "40 ± 15 mg/kg"
         moisture: { uz: "", ru: "" },      // TODO
         shelfLife: { uz: "", ru: "" },     // TODO
         packaging: { uz: "Polietilen paket", ru: "Полиэтиленовый пакет" }
@@ -153,13 +153,13 @@ window.SITE_CONFIG = {
     { id: "toshkent-v", uz: "Toshkent viloyati", ru: "Ташкентская обл." },
     { id: "andijon", uz: "Andijon", ru: "Андижан" },
     { id: "buxoro", uz: "Buxoro", ru: "Бухара" },
-    { id: "fargona", uz: "Farg'ona", ru: "Фергана" },
+    { id: "fargona", uz: "Farg‘ona", ru: "Фергана" },
     { id: "jizzax", uz: "Jizzax", ru: "Джизак" },
     { id: "xorazm", uz: "Xorazm", ru: "Хорезм" },
     { id: "namangan", uz: "Namangan", ru: "Наманган" },
     { id: "navoiy", uz: "Navoiy", ru: "Навои" },
     { id: "qashqadaryo", uz: "Qashqadaryo", ru: "Кашкадарья" },
-    { id: "qoraqalpogiston", uz: "Qoraqalpog'iston", ru: "Каракалпакстан" },
+    { id: "qoraqalpogiston", uz: "Qoraqalpog‘iston", ru: "Каракалпакстан" },
     { id: "samarqand", uz: "Samarqand", ru: "Самарканд" },
     { id: "sirdaryo", uz: "Sirdaryo", ru: "Сырдарья" },
     { id: "surxondaryo", uz: "Surxondaryo", ru: "Сурхандарья" }

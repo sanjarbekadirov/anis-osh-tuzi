@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-sans);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:500}
 p{margin:0}
@@ -201,7 +201,7 @@ form h3{font:400 28px/1.1 var(--f-display)}
 .ftr{padding-block:72px 40px}
 .ftr .in{display:grid;gap:48px}
 .ftr .top{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:32px}
-.ftr .inv{height:40px;width:auto;filter:grayscale(1) invert(1) contrast(4);mix-blend-mode:screen}
+.ftr .inv{height:40px;width:auto}
 .ftr .slogan{font:400 28px/1.15 var(--f-display);margin-top:20px;max-width:16ch}
 .ftr h4{font:600 12px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blush);margin-bottom:16px}
 .ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
@@ -462,7 +462,7 @@ dialog.cert-view{width:min(820px,calc(100% - 32px))}
 .split .lead{margin-top:20px}
 .split .btn{margin-top:32px}
 .frame{margin:0;padding:14px;background:#fff;border:1px solid var(--line)}
-.frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.frame img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .prose p{margin-top:18px;color:var(--muted);font-size:18px;max-width:58ch}
 .prose p:first-child{margin-top:24px}
 .products + .split{padding-top:0}
@@ -611,3 +611,14 @@ a.tile:hover .arrow{transform:translateX(4px)}
 .yt-facade:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .video-box iframe{width:100%;height:100%;border:0;display:block}
 @media (prefers-reduced-motion:reduce){.yt-play,.yt-facade::after{transition:none}}
+
+/* ---------- Audit tuzatishlari ---------- */
+.label + .h2{margin-top:16px}
+.hero h1{line-height:1.04}
+.prod .grade{opacity:1}
+.prod p{color:#fff}
+.cta-band .label,.partner .label{color:#FFE3EF}
+.ftr ul{gap:0}
+.ftr ul a{display:inline-block;padding:7px 0}
+.more-link{min-height:44px}
+.stats + .products{padding-top:96px}

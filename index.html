@@ -33,9 +33,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=202612161405">
+<link rel="stylesheet" href="assets/css/style.css?v=202612270331">
 </head>
 <body data-page="home">
+<!--layout:top--><a class="skip" href="#main" data-i18n="skip">Asosiy qismga o‘tish</a><header class="hdr" id="hdr"><div class="hdr-util band"><div class="in"><nav class="util-nav" data-i18n-aria="nav.label" aria-label="Asosiy menyu"><a href="biz-haqimizda.html" data-i18n="nav.about">Kompaniya</a><a href="aloqa.html" data-i18n="nav.contact">Aloqa</a></nav><a class="hdr-phone" id="hdrPhone" hidden></a><div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Til"><button type="button" data-lang="uz" aria-pressed="true" lang="uz">UZ</button><button type="button" data-lang="ru" aria-pressed="false" lang="ru">RU</button></div></div></div><div class="hdr-main band"><div class="in"><a class="logo" href="index.html" data-i18n-aria="logo.home" aria-label="Anis osh tuzi, bosh sahifa"><img src="img/logo.webp" alt="Anis osh tuzi" width="102" height="34"></a><button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav" data-i18n-aria="menu.open" aria-label="Menyuni ochish"><span></span></button><nav class="nav" id="nav" data-i18n-aria="nav.label" aria-label="Asosiy menyu"><a href="mahsulotlar.html" data-i18n="nav.products">Mahsulotlar</a><a href="sifat.html" data-i18n="nav.quality">Sifat</a><a href="retseptlar.html" data-i18n="nav.recipes">Retseptlar</a><a href="hamkorlik.html" data-i18n="nav.partner">Hamkorlar uchun</a><a href="qayerdan-olish.html" data-i18n="nav.where">Qayerdan olish</a><a href="biz-haqimizda.html" class="m-only" data-i18n="nav.about">Kompaniya</a><a href="aloqa.html" class="m-only" data-i18n="nav.contact">Aloqa</a><div class="m-only m-lang"><div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Til"><button type="button" data-lang="uz" aria-pressed="true" lang="uz">UZ</button><button type="button" data-lang="ru" aria-pressed="false" lang="ru">RU</button></div></div></nav><a class="btn btn-primary hdr-cta" href="hamkorlik.html#ariza" data-i18n="hdr.cta">Ulgurji so‘rov</a></div></div></header><!--/layout:top-->
 <main id="main">
 
 <section class="hero hero-full band" id="top">
@@ -43,15 +44,15 @@
   <canvas id="crystals" aria-hidden="true"></canvas>
   <div class="in">
     <div class="hero-copy">
-      <p class="label" data-i18n="home.hero.label"></p>
-      <h1 data-i18n-html="home.hero.title"></h1>
-      <p data-i18n="home.hero.text"></p>
+      <p class="label" data-i18n="home.hero.label">Yangiyerda ishlab chiqariladi</p>
+      <h1 data-i18n-html="home.hero.title">Har taomga <em>haqiqiy</em> ta’m</h1>
+      <p data-i18n="home.hero.text">Yuvilgan, tozalangan va yodlangan osh tuzi — xom ashyodan paketgacha bitta korxonada.</p>
       <div class="ctas">
-        <a class="btn btn-white" href="mahsulotlar.html" data-i18n="home.hero.cta1"></a>
-        <a class="btn btn-ghost" href="hamkorlik.html" data-i18n="home.hero.cta2"></a>
+        <a class="btn btn-white" href="mahsulotlar.html" data-i18n="home.hero.cta1">Mahsulotlar</a>
+        <a class="btn btn-ghost" href="hamkorlik.html" data-i18n="home.hero.cta2">Hamkor bo‘lish</a>
       </div>
     </div>
-    <a class="badge" href="sifat.html#hujjatlar"><b data-i18n="hero.badge"></b><small data-i18n="hero.badgeSub"></small></a>
+    <a class="badge" href="sifat.html#hujjatlar"><b data-i18n="hero.badge">Halol sertifikatlangan</b><small data-i18n="hero.badgeSub">Yodlangan osh tuzi</small></a>
   </div>
 </section>
 
@@ -59,7 +60,7 @@
 
 <section class="stats sec band" aria-labelledby="statsT">
   <div class="in">
-    <p class="label" id="statsT" data-i18n="stats.label"></p>
+    <p class="label" id="statsT" data-i18n="stats.label">Anis raqamlarda</p>
     <div class="stat-grid" data-stats></div>
   </div>
 </section>
@@ -67,32 +68,32 @@
 <section class="products band" id="navlar">
   <div class="in">
     <div class="head">
-      <div><p class="label" data-i18n="products.label"></p><h2 class="h2" data-i18n="products.title"></h2></div>
-      <a class="more-link" href="mahsulotlar.html"><span data-i18n="home.products.cta"></span> <span aria-hidden="true">→</span></a>
+      <div><p class="label" data-i18n="products.label">Mahsulotlar</p><h2 class="h2" data-i18n="products.title">Ikki nav, bitta sifat</h2></div>
+      <a class="more-link" href="mahsulotlar.html"><span data-i18n="home.products.cta">Barcha mahsulotlar</span> <span aria-hidden="true">→</span></a>
     </div>
     <div class="pgrid">
       <article class="prod oliy" data-product="oliy">
         <div class="txt">
-          <p class="grade" data-i18n="prod.eyebrow"></p>
-          <h3><a class="prod-link" href="oliy-nav.html" data-i18n="grade.oliy"></a></h3>
+          <p class="grade" data-i18n="prod.eyebrow">Yodlangan osh tuzi</p>
+          <h3><a class="prod-link" href="oliy-nav.html" data-i18n="grade.oliy">Oliy nav</a></h3>
           <p class="desc"></p>
-          <div class="sizes" role="group" data-i18n-aria="sizes.label"></div>
+          <div class="sizes" role="group" data-i18n-aria="sizes.label" aria-label="Qadoq hajmini tanlang"></div>
           <div class="acts">
-            <a class="btn btn-white" href="oliy-nav.html" data-i18n="more"></a>
-            <button class="btn btn-ghost" type="button" data-specs aria-haspopup="dialog" aria-controls="specs" data-i18n="btn.specs"></button>
+            <a class="btn btn-white" href="oliy-nav.html" data-i18n="more">Batafsil</a>
+            <button class="btn btn-ghost" type="button" data-specs aria-haspopup="dialog" aria-controls="specs" data-i18n="btn.specs">Texnik xususiyatlar</button>
           </div>
         </div>
         <div class="pic"><img src="img/pk-oliy.webp" alt="" width="463" height="640" loading="lazy" decoding="async"><span class="size-badge" aria-hidden="true"></span></div>
       </article>
       <article class="prod birinchi" data-product="birinchi">
         <div class="txt">
-          <p class="grade" data-i18n="prod.eyebrow"></p>
-          <h3><a class="prod-link" href="birinchi-nav.html" data-i18n="grade.birinchi"></a></h3>
+          <p class="grade" data-i18n="prod.eyebrow">Yodlangan osh tuzi</p>
+          <h3><a class="prod-link" href="birinchi-nav.html" data-i18n="grade.birinchi">Birinchi nav</a></h3>
           <p class="desc"></p>
-          <div class="sizes" role="group" data-i18n-aria="sizes.label"></div>
+          <div class="sizes" role="group" data-i18n-aria="sizes.label" aria-label="Qadoq hajmini tanlang"></div>
           <div class="acts">
-            <a class="btn btn-white" href="birinchi-nav.html" data-i18n="more"></a>
-            <button class="btn btn-ghost" type="button" data-specs aria-haspopup="dialog" aria-controls="specs" data-i18n="btn.specs"></button>
+            <a class="btn btn-white" href="birinchi-nav.html" data-i18n="more">Batafsil</a>
+            <button class="btn btn-ghost" type="button" data-specs aria-haspopup="dialog" aria-controls="specs" data-i18n="btn.specs">Texnik xususiyatlar</button>
           </div>
         </div>
         <div class="pic"><img src="img/pk-birinchi.webp" alt="" width="481" height="640" loading="lazy" decoding="async"><span class="size-badge" aria-hidden="true"></span></div>
@@ -103,12 +104,12 @@
 
 <section class="split sec band">
   <div class="in">
-    <figure class="frame"><img src="img/zavod-qadoqlash.webp" data-i18n-alt="img.packing" alt="" width="1200" height="675" loading="lazy" decoding="async"></figure>
+    <figure class="frame"><img src="img/zavod-qadoqlash.webp" data-i18n-alt="img.packing" alt="Anis korxonasida ishchilar tayyor paketlarni qadoqlamoqda" width="1200" height="675" loading="lazy" decoding="async"></figure>
     <div>
-      <p class="label" data-i18n="home.about.label"></p>
-      <h2 class="h2" data-i18n="home.about.title"></h2>
-      <p class="lead" data-i18n="home.about.text"></p>
-      <a class="btn btn-primary" href="biz-haqimizda.html"><span data-i18n="home.about.cta"></span> <span aria-hidden="true">→</span></a>
+      <p class="label" data-i18n="home.about.label">Kompaniya</p>
+      <h2 class="h2" data-i18n="home.about.title">Tuzni o‘zimiz tayyorlaymiz va o‘zimiz qadoqlaymiz</h2>
+      <p class="lead" data-i18n="home.about.text">«ANIS-PREMIUM-YAN» MChJ Sirdaryo viloyati, Yangiyer shahrida yodlangan osh tuzini ishlab chiqaradi va qadoqlaydi. Har bir bosqich — yuvish, tozalash, yodlash va qadoqlash — bitta korxona nazoratida.</p>
+      <a class="btn btn-primary" href="biz-haqimizda.html"><span data-i18n="home.about.cta">Kompaniya haqida</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -116,28 +117,28 @@
 <section class="process sec band paper" id="sifat">
   <div class="in">
     <div>
-      <p class="label" data-i18n="process.label"></p>
-      <h2 class="h2" data-i18n="process.title"></h2>
-      <p class="lead" data-i18n="process.lead"></p>
-      <a class="more-link" href="sifat.html"><span data-i18n="home.quality.cta"></span> <span aria-hidden="true">→</span></a>
+      <p class="label" data-i18n="process.label">Ta’mning tabiiy siri</p>
+      <h2 class="h2" data-i18n="process.title">Paketga tushguncha uch bosqich</h2>
+      <p class="lead" data-i18n="process.lead">Har bir Anis paketidagi uch so‘z oddiy reklama emas. Bu tuz Sirdaryo viloyati, Yangiyer shahridagi korxonada bosib o‘tadigan yo‘l.</p>
+      <a class="more-link" href="sifat.html"><span data-i18n="home.quality.cta">Sifat haqida batafsil</span> <span aria-hidden="true">→</span></a>
     </div>
     <ol class="steps">
-      <li><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div><div><p class="n">01</p><h3 data-i18n="step1"></h3><p data-cfg="technology.washing"></p></div></li>
-      <li><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></div><div><p class="n">02</p><h3 data-i18n="step2"></h3><p data-cfg="technology.cleaning"></p></div></li>
-      <li><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><div><p class="n">03</p><h3 data-i18n="step3"></h3><p><span data-cfg="technology.iodine"></span> <b class="norm" data-cfg="technology.iodineNorm"></b></p></div></li>
+      <li><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div><div><p class="n">01</p><h3 data-i18n="step1">Yuvilgan</h3><p data-cfg="technology.washing">Tuz toza suvda yuviladi: tuproq va begona aralashmalar ajratib olinadi.</p></div></li>
+      <li><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></div><div><p class="n">02</p><h3 data-i18n="step2">Tozalangan</h3><p data-cfg="technology.cleaning">Yuvilgan tuz quritiladi, tozalanadi va bir xil maydalikka keltiriladi, shuning uchun taomda tekis eriydi.</p></div></li>
+      <li><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><div><p class="n">03</p><h3 data-i18n="step3">Yodlangan</h3><p><span data-cfg="technology.iodine">Tuzga yod qo‘shiladi. Yod qalqonsimon bez uchun kerak, organizm uni o‘zi ishlab chiqarmaydi.</span> <b class="norm" data-cfg="technology.iodineNorm">Yod miqdori O‘z DSt talablariga muvofiq.</b></p></div></li>
     </ol>
   </div>
 </section>
 
 <section class="aud sec band">
   <div class="in">
-    <p class="label" data-i18n="aud.label"></p>
-    <h2 class="h2" data-i18n="aud.title"></h2>
+    <p class="label" data-i18n="aud.label">Kim uchun</p>
+    <h2 class="h2" data-i18n="aud.title">Oshxonadan savdo peshtaxtasigacha</h2>
     <div class="tiles">
-      <a class="tile" href="mahsulotlar.html"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></div><h3 data-i18n="aud.home.t"></h3><p data-i18n="aud.home.d"></p><span class="arrow" aria-hidden="true">→</span></a>
-      <a class="tile" href="hamkorlik.html?sku=all#ariza"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1-5H5zM5 9v11h14V9M9 20v-6h6v6"/></svg></div><h3 data-i18n="aud.shop.t"></h3><p data-i18n="aud.shop.d"></p><span class="arrow" aria-hidden="true">→</span></a>
-      <a class="tile" href="birinchi-nav.html#3kg"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v6a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-6M9 6c0-1 1-2 1-3M14 6c0-1 1-2 1-3"/></svg></div><h3 data-i18n="aud.horeca.t"></h3><p data-i18n="aud.horeca.d"></p><span class="arrow" aria-hidden="true">→</span></a>
-      <a class="tile" href="hamkorlik.html#ariza"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h5l4 4v2h-9M6 19a2 2 0 1 0 0-.1M18 19a2 2 0 1 0 0-.1"/></svg></div><h3 data-i18n="aud.dealer.t"></h3><p data-i18n="aud.dealer.d"></p><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="tile" href="mahsulotlar.html"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></div><h3 data-i18n="aud.home.t">Uy oshxonasi</h3><p data-i18n="aud.home.d">Har kungi osh, sho‘rva va salat uchun 1 kg qadoq.</p><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="tile" href="hamkorlik.html?sku=all#ariza"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1-5H5zM5 9v11h14V9M9 20v-6h6v6"/></svg></div><h3 data-i18n="aud.shop.t">Do‘konlar</h3><p data-i18n="aud.shop.d">Tez aylanadigan mahsulot, tanish qadoq va barqaror yetkazib berish.</p><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="tile" href="birinchi-nav.html#3kg"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v6a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-6M9 6c0-1 1-2 1-3M14 6c0-1 1-2 1-3"/></svg></div><h3 data-i18n="aud.horeca.t">Restoran va oshxonalar</h3><p data-i18n="aud.horeca.d">3 kg tejamli qadoq — katta qozon va kundalik ish uchun.</p><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="tile" href="hamkorlik.html#ariza"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h5l4 4v2h-9M6 19a2 2 0 1 0 0-.1M18 19a2 2 0 1 0 0-.1"/></svg></div><h3 data-i18n="aud.dealer.t">Dilerlar</h3><p data-i18n="aud.dealer.d">Viloyatingizda Anis vakili bo‘ling: ulgurji narx va qo‘llab-quvvatlash.</p><span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -145,8 +146,8 @@
 <section class="recipes sec band paper" id="retseptlar">
   <div class="in">
     <div class="head">
-      <div><p class="label" data-i18n="recipes.label"></p><h2 class="h2" data-i18n="recipes.title"></h2></div>
-      <a class="more-link" href="retseptlar.html"><span data-i18n="home.recipes.cta"></span> <span aria-hidden="true">→</span></a>
+      <div><p class="label" data-i18n="recipes.label">Retseptlar</p><h2 class="h2" data-i18n="recipes.title">Dasturxonga nima tortamiz?</h2></div>
+      <a class="more-link" href="retseptlar.html"><span data-i18n="home.recipes.cta">Barcha retseptlar</span> <span aria-hidden="true">→</span></a>
     </div>
     <div class="rgrid" id="rgrid"></div>
   </div>
@@ -155,29 +156,30 @@
 <section class="cta-band band">
   <div class="in">
     <div>
-      <p class="label" data-i18n="cta.label"></p>
-      <h2 class="h2" data-i18n="cta.title"></h2>
-      <p class="copy" data-i18n="cta.text"></p>
+      <p class="label" data-i18n="cta.label">Bog‘laning</p>
+      <h2 class="h2" data-i18n="cta.title">Savolingiz bormi? Savdo bo‘limi bilan gaplashing.</h2>
+      <p class="copy" data-i18n="cta.text">Ulgurji narxlar, dilerlik va yetkazib berish bo‘yicha javob beramiz.</p>
     </div>
     <div class="ctas">
-      <a class="btn btn-white" href="hamkorlik.html#ariza" data-i18n="cta.btn1"></a>
-      <a class="btn btn-ghost" href="aloqa.html" data-i18n="cta.btn2"></a>
+      <a class="btn btn-white" href="hamkorlik.html#ariza" data-i18n="cta.btn1">Ariza qoldirish</a>
+      <a class="btn btn-ghost" href="aloqa.html" data-i18n="cta.btn2">Kontaktlar</a>
     </div>
   </div>
   <div class="hexband" aria-hidden="true"></div>
 </section>
 </main>
+<!--layout:bottom--><div class="toast" id="toast" role="status" aria-live="polite"></div><dialog class="dlg modal" id="recipe" aria-labelledby="recipeTitle"><div class="dlg-in"><div class="dlg-top"><h2 class="dlg-title" id="recipeTitle"></h2><button class="dlg-close" type="button" aria-label="Yopish"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dlg-body"></div></div></dialog><dialog class="dlg modal cert-view" id="certView" aria-labelledby="certViewTitle"><div class="dlg-in"><div class="dlg-top"><h2 class="dlg-title" id="certViewTitle"></h2><button class="dlg-close" type="button" aria-label="Yopish"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dlg-body"></div><div class="dlg-foot"></div></div></dialog><dialog class="dlg drawer" id="specs" aria-labelledby="specsTitle"><div class="dlg-in"><div class="dlg-top"><h2 class="dlg-title" id="specsTitle"></h2><button class="dlg-close" type="button" aria-label="Yopish"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dlg-body"></div><div class="dlg-foot"><button class="btn btn-primary" type="button" data-quote></button></div></div></dialog><footer class="ftr dark band"><div class="in"><div class="top"><div><img class="inv" src="img/logo-oq.webp" alt="Anis osh tuzi" width="120" height="40" loading="lazy" decoding="async"><p class="slogan" data-i18n="ftr.slogan">Ta’mni Anis bilan his qiling</p></div><div><h4 data-i18n="ftr.company">Kompaniya</h4><ul><li><a href="biz-haqimizda.html" data-i18n="nav.about">Kompaniya</a></li><li><a href="sifat.html" data-i18n="nav.quality">Sifat</a></li><li><a href="retseptlar.html" data-i18n="nav.recipes">Retseptlar</a></li></ul></div><div><h4 data-i18n="ftr.products">Mahsulotlar</h4><ul><li><a href="oliy-nav.html" data-i18n="grade.oliy">Oliy nav</a></li><li><a href="birinchi-nav.html" data-i18n="grade.birinchi">Birinchi nav</a></li><li><a href="mahsulotlar.html" data-i18n="nav.products">Mahsulotlar</a></li></ul></div><div><h4 data-i18n="ftr.partners">Hamkorlarga</h4><ul><li><a href="hamkorlik.html" data-i18n="nav.partner">Hamkorlar uchun</a></li><li><a href="qayerdan-olish.html" data-i18n="nav.where">Qayerdan olish</a></li><li><a href="aloqa.html" data-i18n="nav.contact">Aloqa</a></li></ul></div><div><div id="ftrContact"><h4 data-i18n="ftr.contact">Aloqa</h4><ul></ul></div><div id="ftrSocial"><h4 data-i18n="ftr.social">Ijtimoiy tarmoqlar</h4><ul></ul></div></div></div><div class="bottom"><span id="legal"></span></div></div></footer><!--/layout:bottom-->
 
-<script src="data/site-config.js?v=202612161405"></script>
-<script src="data/recipes.js?v=202612161405"></script>
-<script src="assets/js/i18n.js?v=202612161405"></script>
-<script src="assets/js/i18n-pages.js?v=202612161405"></script>
-<script src="assets/js/layout.js?v=202612161405"></script>
-<script src="assets/js/app.js?v=202612161405"></script>
-<script src="assets/js/dialog.js?v=202612161405"></script>
-<script src="assets/js/products.js?v=202612161405"></script>
-<script src="assets/js/recipes.js?v=202612161405"></script>
-<script src="assets/js/form.js?v=202612161405"></script>
-<script src="assets/js/product-page.js?v=202612161405"></script>
+<script src="data/site-config.js?v=202612270331"></script>
+<script src="data/recipes.js?v=202612270331"></script>
+<script src="assets/js/i18n.js?v=202612270331"></script>
+<script src="assets/js/i18n-pages.js?v=202612270331"></script>
+<script src="assets/js/layout.js?v=202612270331"></script>
+<script src="assets/js/app.js?v=202612270331"></script>
+<script src="assets/js/dialog.js?v=202612270331"></script>
+<script src="assets/js/products.js?v=202612270331"></script>
+<script src="assets/js/recipes.js?v=202612270331"></script>
+<script src="assets/js/form.js?v=202612270331"></script>
+<script src="assets/js/product-page.js?v=202612270331"></script>
 </body>
 </html>
