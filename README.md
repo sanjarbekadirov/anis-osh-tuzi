@@ -8,7 +8,10 @@ Jonli sayt: https://sanjarbekadirov.github.io/anis-osh-tuzi/
 
 | Fayl | Nima uchun |
 |---|---|
-> ⚠️ **Chiqarishdan oldin:** `data/site-config.js` dagi `stats` raqamlari TAXMINIY. Haqiqiylari bilan almashtirmasdan `main`'ga qo'shmang.
+> **Muhim:** matn, menyu yoki sozlama o'zgargandan keyin, commit'dan oldin ishga tushiring: `python3 tools/build.py`.
+> Bu skript o'zbekcha matnni HTML ichiga yozadi (Google shu matnni ko'radi) va kesh versiyasini yangilaydi.
+
+Kontakt, manzil, tarix va videolar manbasi: Instagram [@anis.oshtuzi](https://www.instagram.com/anis.oshtuzi), taplink.cc/anis.oshtuzi (2026-12).
 
 ### Sahifalar
 
@@ -32,9 +35,11 @@ Header, footer va dialoglar barcha sahifalarga `assets/js/layout.js` dan qo'yila
 | `data/recipes.js` | Retseptlar (UZ / RU) |
 | `assets/js/i18n.js`, `assets/js/i18n-pages.js` | Interfeys va sahifa matnlari (UZ / RU) |
 | `assets/js/*.js` | Mantiq: til, mahsulotlar + drawer, retsept modali, forma |
+| `assets/js/live.js` | Jonli qismlar: hero'dagi tuz uyumi, tuz yo'li, 2013/2026 javoni, videolar, taom tanlash |
 | `assets/css/style.css` | Uslublar |
+| `tools/build.py` | Matnni HTML'ga yozuvchi skript |
 | `img/` | Rasmlar (WebP) |
-| `media/` | Bosh sahifa fon videosi (`zavod-fon.mp4`); to'liq video YouTube'da (`video.youtube`) |
+| `media/` | Zavod videosidan lavhalar: `hero.mp4` (logo kristallari ichida), `yo-1…4.mp4` (tuz yo'li) |
 | `cloudflare-worker/` | Arizani Telegram'ga yuboruvchi proksi (alohida deploy qilinadi) |
 | `DESIGN.md` | Ranglar, shriftlar, guidebook qoidalari |
 

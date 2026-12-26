@@ -16,21 +16,17 @@ window.SITE_CONFIG = {
   // Bo'sh bo'lsa, forma arizani yubormaydi va foydalanuvchiga aloqa ma'lumotlarini ko'rsatadi.
   TELEGRAM_PROXY_URL: "",
 
-  // ⚠️ TAXMINIY RAQAMLAR — saytni serverga chiqarishdan oldin haqiqiylari bilan almashtiring!
-  // Bo'sh massiv ([]) bo'lsa, raqamlar bloki saytda ko'rinmaydi.
-  // `value` — faqat raqam (animatsiya uchun), `suffix` — undan keyingi belgi.
+  // Raqamlar — faqat brendning Instagram sahifasida (@anis.oshtuzi) aytilgan ma'lumotlar.
+  // Bo'sh massiv ([]) bo'lsa, raqamlar bloki ko'rinmaydi. `value` — raqam, `suffix` — undan keyingi belgi.
+  // Tasdiqlansa qo'shish mumkin: yillik ishlab chiqarish (t), yetkazib beriladigan viloyatlar, dilerlar soni.
   stats: [
-    { value: 20, suffix: "+", label: { uz: "yillik tajriba", ru: "лет опыта" } },                 // YouTube videodagi «20 yillik tajriba» bo'yicha
-    { value: 20000, suffix: " t", label: { uz: "yiliga ishlab chiqarish", ru: "производство в год" } }, // TODO: TAXMINIY
-    { value: 14, suffix: "", label: { uz: "viloyatga yetkaziladi", ru: "регионов поставок" } },    // TODO: TAXMINIY
-    { value: 150, suffix: "+", label: { uz: "diler va savdo nuqtasi", ru: "дилеров и точек продаж" } } // TODO: TAXMINIY
+    { value: 20, suffix: "", label: { uz: "yillik tajriba", ru: "лет опыта" } },
+    { value: 4, suffix: "", label: { uz: "mamlakat dasturxonida: O‘zbekiston, Tojikiston, Qirg‘iziston, Afg‘oniston", ru: "страны: Узбекистан, Таджикистан, Кыргызстан, Афганистан" } },
+    { value: 3, suffix: "", label: { uz: "bosqich: yuvish, tozalash, yodlash", ru: "этапа: промывка, очистка, йодирование" } }
   ],
 
-  // Zavod videolari (media/ papkasida). `bg` — bosh sahifa fonidagi ovozsiz halqa,
-  // `full` — Kompaniya sahifasidagi to'liq video. Fayl bo'lmasa, poster rasm ko'rsatiladi.
+  // Kompaniya sahifasidagi video. Bosh sahifa lavhalari: media/hero.mp4 va media/yo-1…4.mp4
   video: {
-    bg: "media/zavod-fon.mp4",
-    bgPoster: "img/fon-poster.webp",
     // Kompaniya sahifasidagi to'liq video YouTube'dan (faqat ID). Bo'sh bo'lsa, `full` fayl ishlatiladi.
     youtube: "D4JuOUuOZ3I",
     full: "",
@@ -42,23 +38,45 @@ window.SITE_CONFIG = {
     legalNameRu: "ООО «ANIS-PREMIUM-YAN»"
   },
 
+  // Manba: taplink.cc/anis.oshtuzi va Instagram'dagi «Lokatsiya» bo'limi (2026-12)
   contacts: {
-    // TODO: asosiy telefon, format: "+998 90 123 45 67"
-    phone: "",
+    phone: "+998 88 099 50 50",
+    phone2: "+998 95 899 50 50",
     address: {
-      uz: "Sirdaryo viloyati, Yangiyer shahri, Hamkorlik ko‘chasi",
-      ru: "Сырдарьинская область, г. Янгиер, ул. Хамкорлик"
+      uz: "Sirdaryo viloyati, Yangiyer shahri, Sanoat hududi, Yuksalish MFY, Hamkorlik ko‘chasi, 32/1-uy",
+      ru: "Сырдарьинская область, г. Янгиер, промзона, МСГ «Юксалиш», ул. Хамкорлик, д. 32/1"
     },
-    // TODO: uy raqami (halol sertifikatida «1, 32» deb yozilgan — aniqlashtiring)
-    house: "",
+    mapQuery: "Yangiyer, Hamkorlik ko'chasi, 32/1",
+    warehouse: {
+      uz: "Toshkent shahri, Shayxontohur tumani, Mannon Uyg‘ur mahallasi, Shofayz ko‘chasi, 102A-uy",
+      ru: "г. Ташкент, Шайхантахурский район, махалля Маннон Уйгур, ул. Шофайз, д. 102А"
+    },
+    warehouseMapQuery: "Toshkent, Shofayz ko'chasi, 102A",
     // TODO: ish vaqti, masalan { uz: "Du–Sh, 9:00–18:00", ru: "Пн–Сб, 9:00–18:00" }
     hours: { uz: "", ru: "" },
-    // TODO: to'liq havolalar, masalan "https://instagram.com/anis.uz", "https://t.me/anis_uz"
-    instagram: "",
-    telegram: "",
-    // TODO: «eng yaqin nuqta» so'rovi uchun Telegram (bot yoki menejer). Bo'sh bo'lsa `telegram` ishlatiladi.
-    telegramLocator: ""
+    instagram: "https://www.instagram.com/anis.oshtuzi",
+    telegram: "https://t.me/anis_oshtuzi",
+    facebook: "https://facebook.com/anis.oshtuzi",
+    youtube: "https://www.youtube.com/@Anis.oshtuzi"
   },
+
+  // Kanaldagi videolar (YouTube Shorts ID). `page`: qayerda ko'rinadi.
+  reels: [
+    { yt: "YXb-KacUDg0", img: "img/v-baxtiyor.webp", name: { uz: "Baxtiyor oshpaz", ru: "Бахтиёр-ошпаз" }, sub: { uz: "Oshpazlar chempioni, Versal to‘yxonasi", ru: "Чемпион среди поваров, тойхана Versal" } },
+    { yt: "bUrokX6Teas", img: "img/v-xasan.webp", name: { uz: "Xasan aka", ru: "Хасан-ака" }, sub: { uz: "Marinno shashlik market", ru: "Marinno Shashlik Market" } },
+    { yt: "2DeR35yg0jU", img: "img/v-tass.webp", name: { uz: "@tass_cooking", ru: "@tass_cooking" }, sub: { uz: "Retseptlari bilan tanish", ru: "Известна своими рецептами" } },
+    { yt: "9-1Qg5Jae7U", img: "img/v-oshpazlar.webp", name: { uz: "Oshpazlar", ru: "Повара" }, sub: { uz: "O‘z tanlovini aytdi", ru: "Рассказали о своём выборе" } }
+  ],
+  storyVideo: { yt: "qbf5hCODg7I", img: "img/v-tarix.webp" },
+
+  // Brend tarixi (manba: Instagram postlari). Kompaniya sahifasida ko'rinadi.
+  timeline: [
+    { year: "2011", t: { uz: "Bozorga chiqdik", ru: "Вышли на рынок" }, d: { uz: "Anis osh tuzi ilk bor do‘kon javonlarida.", ru: "Соль Anis впервые на полках магазинов." } },
+    { year: "2013", t: { uz: "Tanaffus", ru: "Пауза" }, d: { uz: "Ishlab chiqarish to‘xtadi. Javondagi joyimiz bo‘sh qoldi.", ru: "Производство остановилось. Наше место на полке опустело." } },
+    { year: "2026", t: { uz: "Qaytdik", ru: "Вернулись" }, d: { uz: "Germaniya va Turkiya texnologiyalari, yangi qadoq. Tuz esa o‘sha-o‘sha.", ru: "Технологии Германии и Турции, новая упаковка. А соль всё та же." } },
+    { year: { uz: "Okt. 2026", ru: "Окт. 2026" }, t: { uz: "Halol sertifikati", ru: "Сертификат халяль" }, d: { uz: "UK Certification & Inspection tomonidan berildi.", ru: "Выдан UK Certification & Inspection." } },
+    { year: { uz: "Noy. 2026", ru: "Ноя. 2026" }, t: { uz: "Chegaradan oshdik", ru: "Вышли за границу" }, d: { uz: "Tojikiston, Qirg‘iziston va Afg‘oniston dasturxonlarida.", ru: "На столах Таджикистана, Кыргызстана и Афганистана." } }
+  ],
 
   // «Paketga tushguncha uch bosqich» matnlari.
   technology: {
@@ -149,24 +167,29 @@ window.SITE_CONFIG = {
   },
 
   regions: [
-    { id: "toshkent-sh", uz: "Toshkent shahri", ru: "г. Ташкент" },
-    { id: "toshkent-v", uz: "Toshkent viloyati", ru: "Ташкентская обл." },
-    { id: "andijon", uz: "Andijon", ru: "Андижан" },
-    { id: "buxoro", uz: "Buxoro", ru: "Бухара" },
-    { id: "fargona", uz: "Farg‘ona", ru: "Фергана" },
-    { id: "jizzax", uz: "Jizzax", ru: "Джизак" },
-    { id: "xorazm", uz: "Xorazm", ru: "Хорезм" },
-    { id: "namangan", uz: "Namangan", ru: "Наманган" },
-    { id: "navoiy", uz: "Navoiy", ru: "Навои" },
-    { id: "qashqadaryo", uz: "Qashqadaryo", ru: "Кашкадарья" },
-    { id: "qoraqalpogiston", uz: "Qoraqalpog‘iston", ru: "Каракалпакстан" },
-    { id: "samarqand", uz: "Samarqand", ru: "Самарканд" },
-    { id: "sirdaryo", uz: "Sirdaryo", ru: "Сырдарья" },
-    { id: "surxondaryo", uz: "Surxondaryo", ru: "Сурхандарья" }
+    { id: "toshkent-sh", hex: [5, -1], uz: "Toshkent shahri", ru: "г. Ташкент" },
+    { id: "toshkent-v", hex: [6, 0], uz: "Toshkent viloyati", ru: "Ташкентская обл." },
+    { id: "andijon", hex: [8, 1], uz: "Andijon", ru: "Андижан" },
+    { id: "buxoro", hex: [2, 1], uz: "Buxoro", ru: "Бухара" },
+    { id: "fargona", hex: [7, 1], uz: "Farg‘ona", ru: "Фергана" },
+    { id: "jizzax", hex: [4, 1], uz: "Jizzax", ru: "Джизак" },
+    { id: "xorazm", hex: [1, 0], uz: "Xorazm", ru: "Хорезм" },
+    { id: "namangan", hex: [7, 0], uz: "Namangan", ru: "Наманган" },
+    { id: "navoiy", hex: [2, 0], uz: "Navoiy", ru: "Навои" },
+    { id: "qashqadaryo", hex: [3, 1], uz: "Qashqadaryo", ru: "Кашкадарья" },
+    { id: "qoraqalpogiston", hex: [0, 0], uz: "Qoraqalpog‘iston", ru: "Каракалпакстан" },
+    { id: "samarqand", hex: [3, 0], uz: "Samarqand", ru: "Самарканд" },
+    { id: "sirdaryo", hex: [5, 0], uz: "Sirdaryo", ru: "Сырдарья" },
+    { id: "surxondaryo", hex: [4, 2], uz: "Surxondaryo", ru: "Сурхандарья" }
   ],
 
-  // TODO: do'kon va dilerlar. `region` — yuqoridagi `id`lardan biri.
-  // Namuna:
-  // { region: "sirdaryo", name: "Diler: ...", address: { uz: "Guliston sh., ...", ru: "г. Гулистан, ..." }, phone: "+998 ..." }
-  stores: []
+  // Savdo nuqtalari. `region` — yuqoridagi `id`lardan biri. Ro'yxati bo'sh viloyat dilerlik taklifini ko'rsatadi.
+  // TODO: do'kon va dilerlarni qo'shing:
+  // { region: "samarqand", name: { uz: "Diler: ...", ru: "Дилер: ..." }, address: { uz: "...", ru: "..." }, phone: "+998 ..." }
+  stores: [
+    { region: "sirdaryo", home: true, name: { uz: "Anis zavodi", ru: "Завод Anis" },
+      address: { uz: "Yangiyer shahri, Sanoat hududi, Hamkorlik ko‘chasi, 32/1-uy", ru: "г. Янгиер, промзона, ул. Хамкорлик, д. 32/1" }, phone: "+998 88 099 50 50", mapQuery: "Yangiyer, Hamkorlik ko'chasi, 32/1" },
+    { region: "toshkent-sh", home: true, name: { uz: "Toshkentdagi ombor", ru: "Склад в Ташкенте" },
+      address: { uz: "Shayxontohur tumani, Shofayz ko‘chasi, 102A-uy", ru: "Шайхантахурский район, ул. Шофайз, д. 102А" }, phone: "+998 95 899 50 50", mapQuery: "Toshkent, Shofayz ko'chasi, 102A" }
+  ]
 };

@@ -51,3 +51,14 @@ Sayt bitta yorug' mavzuda (dark mode yo'q). To'q bo'limlar ataylab ishlatiladi.
 - Eng kichik o'lcham: gorizontal logo 15 mm (ekranda ≈ 60px kenglik).
 - Naqsh: olti burchakli chiziqli «asal ari uyasi» tasmasi — magenta fonda pastki chet (bloknot, sumka kabi). Saytda: hamkorlik bloki.
 - Beshburchaklar sochilmasi — magenta yoki oq fonning bir chetida, katta-kichik aralash.
+
+## Asosiy g'oya: «Bir chimdim tuz» (2026-12)
+Logo — tuz kristallari uyumi (guidebook). Harakatlar shu g'oyadan chiqadi, bezak uchun qo'shilmaydi.
+- **Hero:** kristallar yog'ilib, logodagi uyumga yig'iladi. Shakllar logodan aynan olingan, o'zgartirilmaydi. Yirik kristallar zavod videosiga oyna.
+- **Tuz yo'li:** bitta kristall pastga tushadi, rangi xom tusdan magentaga o'tadi. Oyna shakli har bosqichda almashadi.
+- **Javon 2013/2026:** brend kampaniyasidagi ikki surat, surib solishtiriladi. Fon #10141B faqat shu bo'limda.
+- **Taom tanlash:** fon navga qarab o'zgaradi: ko'k — Birinchi nav, to'q pushti — Oliy nav.
+- **Xarita:** olti burchakli kataklar (bloknotdagi naqsh). Pushti katak — Anis manzili bor viloyat.
+- Paket harakati faqat sichqoncha paket ustida turganda ishlaydi.
+- «Harakatni kamaytirish» rejimida hammasi tinch holatda ko'rinadi.
+- O'zbekcha belgilar: o‘ g‘ (‘) va tutuq (’). To'g'ri apostrof (') ishlatilmaydi.

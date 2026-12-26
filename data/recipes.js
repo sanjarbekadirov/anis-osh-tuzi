@@ -1,8 +1,35 @@
 /* Retseptlar (UZ / RU). Tahrirlash uchun shu faylni o'zgartiring. */
 window.RECIPES = [
   {
+    id: "osh",
+    image: "img/taom-osh.webp", w: 708, h: 556,
+    alt: { uz: "Laganda osh: go‘sht, sariq sabzi va sarimsoq bilan", ru: "Плов на лягане с мясом, морковью и чесноком" },
+    title: { uz: "To‘y oshi", ru: "Свадебный плов" },
+    time: { uz: "2 soat 30 daqiqa", ru: "2 ч 30 мин" },
+    servings: { uz: "8 kishilik", ru: "8 порций" },
+    product: "birinchi",
+    ingredients: {
+      uz: ["Guruch — 1 kg", "Go‘sht (mol yoki qo‘y) — 1 kg", "Sariq sabzi — 1 kg", "Piyoz — 3 dona", "O‘simlik yog‘i — 250 ml", "Sarimsoq — 2 bosh", "Zira — 1 osh qoshiq", "Anis osh tuzi — 1½ osh qoshiq (ta’bga ko‘ra)"],
+      ru: ["Рис — 1 кг", "Мясо (говядина или баранина) — 1 кг", "Жёлтая морковь — 1 кг", "Лук — 3 шт.", "Растительное масло — 250 мл", "Чеснок — 2 головки", "Зира — 1 ст. ложка", "Соль Anis — 1½ ст. ложки (по вкусу)"]
+    },
+    steps: {
+      uz: [
+        "Guruchni yuvib, iliq tuzli suvda 30–40 daqiqa ivitib qo‘ying.",
+        "Qizigan yog‘da go‘shtni qizartiring, piyozni, so‘ng somoncha to‘g‘ralgan sabzini qo‘shib qovuring.",
+        "Suv, zira, sarimsoq va tuzni soling. Zirvakni past olovda 40–50 daqiqa qaynating va tatib ko‘ring: u biroz sho‘rroq bo‘lishi kerak, chunki guruch tuzni o‘ziga oladi.",
+        "Guruchni tekis yoyib, ustidan 1–1,5 sm chiqquncha suv quying. Suv shimilgach, damlab, 25 daqiqa past olovda qoldiring."
+      ],
+      ru: [
+        "Промойте рис и замочите в тёплой подсоленной воде на 30–40 минут.",
+        "Обжарьте мясо в раскалённом масле, добавьте лук, затем морковь соломкой.",
+        "Влейте воду, добавьте зиру, чеснок и соль. Варите зирвак на слабом огне 40–50 минут и попробуйте: он должен быть чуть солонее, рис заберёт соль на себя.",
+        "Разровняйте рис, залейте водой на 1–1,5 см выше. Когда вода впитается, накройте и оставьте на слабом огне на 25 минут."
+      ]
+    }
+  },
+  {
     id: "noxat-shorva",
-    image: "img/woman.webp", w: 820, h: 764,
+    image: "img/taom-shorva.webp", w: 543, h: 398,
     alt: { uz: "Non va no‘xat sho‘rva bilan dasturxon", ru: "Нохатшурва и лепёшка на дастархане" },
     title: { uz: "No‘xat sho‘rva va tandir non", ru: "Нохатшурва с тандырной лепёшкой" },
     time: { uz: "1 soat 40 daqiqa", ru: "1 ч 40 мин" },
@@ -30,7 +57,7 @@ window.RECIPES = [
   },
   {
     id: "sabzavot-salati",
-    image: "img/salad.webp", w: 900, h: 767,
+    image: "img/taom-salat.webp", w: 659, h: 885,
     alt: { uz: "Yangi sabzavot salatiga tuz sepilmoqda", ru: "Салат из свежих овощей посыпают солью" },
     title: { uz: "Yangi sabzavot salati", ru: "Салат из свежих овощей" },
     time: { uz: "15 daqiqa", ru: "15 мин" },
@@ -52,34 +79,6 @@ window.RECIPES = [
         "Нарежьте помидоры и огурцы, лук — тонкими кольцами; подержите лук 5 минут в холодной воде, чтобы ушла горечь.",
         "Сложите всё в миску, добавьте рубленую зелень.",
         "Посолите прямо перед подачей — так овощи не пустят сок. Заправьте маслом и перцем, перемешайте."
-      ]
-    }
-  },
-  {
-    id: "tuzlama",
-    image: "img/blue.webp", w: 900, h: 838,
-    alt: { uz: "Sabzavotlar va Anis paketi oshxona stolida", ru: "Овощи и пачка Anis на кухонном столе" },
-    title: { uz: "Qishga tuzlama", ru: "Соленья на зиму" },
-    time: { uz: "1 soat", ru: "1 час" },
-    timeNote: { uz: "3–4 haftada tayyor bo‘ladi", ru: "готовы через 3–4 недели" },
-    servings: { uz: "3 litrli 1 banka", ru: "1 банка 3 л" },
-    product: "birinchi",
-    ingredients: {
-      uz: ["Mayda bodring — 1,6 kg", "Sarimsoq — 5 tish", "Shivit soyabonlari — 3 dona", "Olcha yoki smorodina bargi — 4 dona", "Qora murch (no‘xat) — 8 dona", "Suv — 1,5 litr", "Anis osh tuzi — 75 g (3 osh qoshiq)"],
-      ru: ["Мелкие огурцы — 1,6 кг", "Чеснок — 5 зубчиков", "Зонтики укропа — 3 шт.", "Листья вишни или смородины — 4 шт.", "Чёрный перец горошком — 8 шт.", "Вода — 1,5 л", "Соль Anis — 75 г (3 ст. ложки)"]
-    },
-    steps: {
-      uz: [
-        "Bodringni yuvib, qattiq bo‘lishi uchun 3–4 soat sovuq suvda ivitib qo‘ying.",
-        "Bankani sterillang. Tagiga sarimsoq, shivit, barglar va murchni solib, bodringni zich tering.",
-        "Suvga tuzni solib qaynating va issiq namakobni bankaga to‘ldirib quying, 10 daqiqa qoldiring.",
-        "Namakobni qozonga qaytarib yana qaynating, bankaga quyib, qopqog‘ini yoping. Teskari o‘girib, sovuguncha o‘rab qo‘ying, so‘ng salqin joyda saqlang."
-      ],
-      ru: [
-        "Промойте огурцы и замочите в холодной воде на 3–4 часа, чтобы они были хрустящими.",
-        "Простерилизуйте банку. На дно положите чеснок, укроп, листья и перец, плотно уложите огурцы.",
-        "Вскипятите воду с солью, залейте горячий рассол в банку и оставьте на 10 минут.",
-        "Слейте рассол, снова доведите до кипения, залейте и закатайте. Переверните, укутайте до остывания и храните в прохладном месте."
       ]
     }
   }
