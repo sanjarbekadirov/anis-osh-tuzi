@@ -54,6 +54,7 @@
     '<div class="toast" id="toast" role="status" aria-live="polite"></div>' +
     '<dialog class="dlg modal" id="recipe" aria-labelledby="recipeTitle"><div class="dlg-in"><div class="dlg-top"><h2 class="dlg-title" id="recipeTitle"></h2>' + CLOSE + '</div><div class="dlg-body"></div></div></dialog>' +
     '<dialog class="dlg modal cert-view" id="certView" aria-labelledby="certViewTitle"><div class="dlg-in"><div class="dlg-top"><h2 class="dlg-title" id="certViewTitle"></h2>' + CLOSE + '</div><div class="dlg-body"></div><div class="dlg-foot"></div></div></dialog>' +
+    '<dialog class="dlg modal reel-view" id="reelView" aria-labelledby="reelTitle"><div class="dlg-in"><div class="dlg-top"><h2 class="dlg-title" id="reelTitle"></h2>' + CLOSE + '</div><div class="dlg-body"></div></div></dialog>' +
     '<dialog class="dlg drawer" id="specs" aria-labelledby="specsTitle"><div class="dlg-in"><div class="dlg-top"><h2 class="dlg-title" id="specsTitle"></h2>' + CLOSE + '</div><div class="dlg-body"></div><div class="dlg-foot"><button class="btn btn-primary" type="button" data-quote></button></div></div></dialog>';
 
   function col(titleKey, items) {

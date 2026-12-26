@@ -10,7 +10,7 @@
     grid.textContent = "";
     R.forEach(function (r) {
       var meta = [L(r.time), L(r.servings)].filter(Boolean).join(" · ");
-      var b = el("button", { type: "button", "class": "rcard", "aria-haspopup": "dialog", "aria-controls": "recipe" }, [
+      var b = el("button", { type: "button", "class": "rcard", "data-id": r.id, "aria-haspopup": "dialog", "aria-controls": "recipe" }, [
         el("span", { "class": "im" }, [el("img", { src: r.image, alt: L(r.alt), width: r.w, height: r.h, loading: "lazy", decoding: "async" })]),
         el("span", { "class": "rtxt" }, [
           el("span", { "class": "rtitle", text: L(r.title) }),

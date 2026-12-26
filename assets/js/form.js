@@ -76,6 +76,19 @@
     if (tg) { if (wrap.firstChild) wrap.appendChild(document.createTextNode(" · ")); wrap.appendChild(el("a", { href: tg, target: "_blank", rel: "noopener", text: "Telegram" })); }
     return wrap.firstChild ? wrap : null;
   }
+  // Proksi ulanmaguncha: tayyor matnni SMS qilish, qo'ng'iroq yoki nusxalash
+  function offline(d) {
+    var c = CFG.contacts || {}, tel = (c.phone || "").replace(/[^\d+]/g, "");
+    var text = t("form.sms.text", { name: d.name, phone: d.phone, region: d.region, type: d.type_label, sku: d.sku_label }) + (d.comment ? " " + d.comment : "");
+    if (!tel) { msg(t("form.offline"), "error"); return; }
+    msg(t("form.ready"), "ok");
+    var copy = el("button", { type: "button", "class": "btn btn-outline", text: t("form.copy") });
+    copy.addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { copy.textContent = t("form.copied"); }); });
+    m.appendChild(el("span", { "class": "f-acts" }, [
+      el("a", { "class": "btn btn-primary sms", href: "sms:" + tel + "?&body=" + encodeURIComponent(text), text: t("form.sms") }),
+      el("a", { "class": "btn btn-outline", href: "tel:" + tel, text: c.phone }), copy
+    ]));
+  }
   function invalid(input, on) { input.setAttribute("aria-invalid", String(on)); }
   nameI.addEventListener("input", function () { invalid(nameI, false); });
   phoneI.addEventListener("input", function () { invalid(phoneI, false); });
@@ -91,12 +104,6 @@
     if (hp && hp.value) { msg(t("form.ok"), "ok"); f.reset(); return; }
 
     var url = (CFG.TELEGRAM_PROXY_URL || "").trim();
-    if (!/^https:\/\//.test(url)) {
-      msg(t("form.offline"), "error");
-      var fb = contactFallback(); if (fb) { m.appendChild(document.createTextNode(" ")); m.appendChild(fb); }
-      return;
-    }
-
     var type = (f.querySelector('input[name="type"]:checked') || {}).value || "";
     var regionOpt = regionS.options[regionS.selectedIndex];
     var payload = {
@@ -112,6 +119,8 @@
       page: location.href.split("#")[0],
       company_website: hp ? hp.value : ""
     };
+
+    if (!/^https:\/\//.test(url)) { offline(payload); return; }
 
     setBusy(true);
     var ctrl = "AbortController" in window ? new AbortController() : null;

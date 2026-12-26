@@ -38,7 +38,7 @@
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
   function telHref(p) { var d = (p || "").replace(/[^\d+]/g, ""); return d.length >= 9 ? "tel:" + d : ""; }
   function onRender(fn) { renderers.push(fn); }
-  window.ANIS = { t: t, L: L, cfg: CFG, el: el, onRender: onRender, lang: function () { return lang; } };
+  window.ANIS = { telHref: telHref, t: t, L: L, cfg: CFG, el: el, onRender: onRender, lang: function () { return lang; } };
 
   /* ---------- i18n ---------- */
   function applyStatic() {
@@ -149,46 +149,66 @@
     box.classList.toggle("one", count < 2);
   });
 
-  /* ---------- where to buy ---------- */
-  var currentRegion = null;
-  function storesFor(id) { return (CFG.stores || []).filter(function (s) { return s.region === id && (s.name || "").trim(); }); }
+  function mapUrl(q) { return "https://yandex.uz/maps/?text=" + encodeURIComponent(q); }
+
+  /* ---------- qayerdan olish: olti burchakli xarita ---------- */
+  var currentRegion = null, wide = matchMedia("(min-width:760px)");
+  function storesFor(id) { return (CFG.stores || []).filter(function (s) { return s.region === id && L(s.name); }); }
+  function svg(tag, attrs, kids) { var n = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); }); (kids || []).forEach(function (c) { n.appendChild(c); }); return n; }
+  function twoLines(name) {
+    if (name.length <= 11) return [name];
+    var sp = name.indexOf(" "); if (sp > 1) return [name.slice(0, sp), name.slice(sp + 1)];
+    var cut = { "Qoraqalpog‘iston": 7, "Qashqadaryo": 6, "Surxondaryo": 6, "Каракалпакстан": 7, "Кашкадарья": 5, "Сурхандарья": 6 }[name] || Math.ceil(name.length / 2);
+    return [name.slice(0, cut) + "-", name.slice(cut)];
+  }
   function renderStores() {
-    var reg = (CFG.regions || []).filter(function (r) { return r.id === currentRegion; })[0];
-    $("#regionName").textContent = reg ? L(reg) : "";
-    var ul = $("#storeList"); ul.textContent = "";
-    var list = storesFor(currentRegion);
+    var reg = (CFG.regions || []).filter(function (r) { return r.id === currentRegion; })[0], box = $("#storePanel");
+    if (!box || !reg) return;
+    var list = storesFor(currentRegion), c = CFG.contacts || {};
+    box.textContent = "";
+    box.appendChild(el("h3", { text: L(reg) }));
     list.forEach(function (s) {
       var tel = telHref(s.phone);
-      ul.appendChild(el("li", null, [
-        el("span", { text: s.name }),
-        el("span", { "class": "addr" }, [L(s.address), tel ? " · " : "", tel ? el("a", { href: tel, text: s.phone }) : null])
+      box.appendChild(el("div", { "class": "store" }, [
+        el("b", { text: L(s.name) }), L(s.address) ? el("p", { text: L(s.address) }) : null,
+        el("p", { "class": "store-links" }, [
+          tel ? el("a", { href: tel, text: s.phone }) : null,
+          s.mapQuery ? el("a", { href: mapUrl(s.mapQuery), target: "_blank", rel: "noopener", text: t("m.map") }) : null
+        ])
       ]));
     });
-    ul.hidden = !list.length;
-    $("#storeEmpty").hidden = !!list.length;
-  }
-  onRender(function () {
-    var box = $("#regions"); if (!box) return;
-    var regions = CFG.regions || [];
-    if (!currentRegion) {
-      var withStores = regions.filter(function (r) { return storesFor(r.id).length; })[0];
-      currentRegion = (withStores || regions[0] || {}).id;
+    if (!list.some(function (s) { return !s.home; })) {
+      if (!list.length) box.appendChild(el("p", { "class": "store-empty", text: t("m.empty") }));
+      box.appendChild(el("div", { "class": "ctas" }, [
+        el("a", { "class": "btn btn-primary", href: "hamkorlik.html?region=" + reg.id + "#ariza", text: t("m.dealer") }),
+        !list.length && telHref(c.phone) ? el("a", { "class": "btn btn-outline", href: telHref(c.phone), text: c.phone }) : null
+      ]));
     }
-    box.textContent = "";
-    regions.forEach(function (r) {
-      var n = storesFor(r.id).length;
-      var b = el("button", { type: "button", "aria-pressed": String(r.id === currentRegion) }, [L(r), n ? el("span", { "class": "cnt", text: String(n) }) : null]);
-      b.addEventListener("click", function () {
-        currentRegion = r.id;
-        $$("#regions button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        renderStores();
-      });
-      box.appendChild(b);
+  }
+  function renderMap() {
+    var box = $("#regions"); if (!box) return;
+    var regions = CFG.regions || [], big = wide.matches, R = 50, H = Math.sqrt(3) * R;
+    if (!currentRegion) currentRegion = (location.search.match(/[?&]region=([a-z-]+)/) || [])[1] || "sirdaryo";
+    if (!regions.some(function (r) { return r.id === currentRegion; })) currentRegion = regions[0].id;
+    var cols = big ? 9 : 3, rows = big ? 3.5 : 5, W = (cols - 1) * 1.5 * R + 2 * R + 8, h = (big ? rows : rows + .5) * H + 8;
+    var root = svg("svg", { viewBox: "0 0 " + W.toFixed(0) + " " + h.toFixed(0), "class": "hexmap" });
+    regions.forEach(function (r, i) {
+      var x = big ? r.hex[0] : i % 3, y = big ? r.hex[1] + 1 : Math.floor(i / 3);
+      if (!big && i === regions.length - 1 && regions.length % 3 === 2) x = 1;
+      var cx = R + 4 + x * 1.5 * R, cy = H * (y + (x % 2 ? .5 : 0)) + H / 2 + 4, pts = [];
+      for (var k = 0; k < 6; k++) pts.push((cx + Math.cos(k * Math.PI / 3) * (R - 2)).toFixed(1) + "," + (cy + Math.sin(k * Math.PI / 3) * (R - 2)).toFixed(1));
+      var lines = twoLines(L(r)), has = storesFor(r.id).length;
+      var g = svg("g", { "class": "hx" + (has ? " has" : ""), tabindex: "0", role: "button", "aria-label": L(r), "aria-pressed": String(r.id === currentRegion), style: "--i:" + i }, [svg("polygon", { points: pts.join(" ") })]);
+      lines.forEach(function (ln, j) { var tx = svg("text", { x: cx.toFixed(1), y: (cy + 4.5 + (j - (lines.length - 1) / 2) * 15).toFixed(1) }); tx.textContent = ln; g.appendChild(tx); });
+      function pick() { currentRegion = r.id; $$(".hx", root).forEach(function (n) { n.setAttribute("aria-pressed", String(n === g)); }); renderStores(); }
+      g.addEventListener("click", pick);
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      root.appendChild(g);
     });
-    renderStores();
-    var c = CFG.contacts || {}, tg = safeUrl(c.telegramLocator) || safeUrl(c.telegram), a = $("#whereTg");
-    if (a) { a.hidden = !tg; if (tg) a.href = tg; }
-  });
+    box.textContent = ""; box.appendChild(root); renderStores();
+  }
+  onRender(renderMap);
+  if (wide.addEventListener) wide.addEventListener("change", renderMap);
 
   /* ---------- hamkorlik formasi: viloyatlar ---------- */
   onRender(function () {
@@ -212,50 +232,47 @@
     ul.hidden = !ul.children.length;
   });
 
-  /* ---------- footer ---------- */
+  /* ---------- footer, telefonlar, ijtimoiy tarmoqlar ---------- */
+  function phones() { var c = CFG.contacts || {}; return [c.phone, c.phone2].filter(function (p) { return telHref(p); }); }
+  function socials() { var c = CFG.contacts || {}; return [["Instagram", c.instagram], ["Telegram", c.telegram], ["YouTube", c.youtube], ["Facebook", c.facebook]].filter(function (p) { return safeUrl(p[1]); }); }
+  function ext(p, arrow) { return el("a", { href: p[1], target: "_blank", rel: "noopener", text: p[0] + (arrow ? " →" : "") }); }
   onRender(function () {
-    var c = CFG.contacts || {};
-    var ul = $("#ftrContact ul"); ul.textContent = "";
-    var tel = telHref(c.phone);
-    if (tel) ul.appendChild(el("li", null, [el("a", { href: tel, text: c.phone })]));
-    var addr = L(c.address);
-    if (addr) ul.appendChild(el("li", { text: addr + ((c.house || "").trim() ? ", " + t("ftr.house", { n: c.house.trim() }) : "") }));
-    var hrs = L(c.hours); if (hrs) ul.appendChild(el("li", { text: hrs }));
+    var c = CFG.contacts || {}, ul = $("#ftrContact ul"); ul.textContent = "";
+    phones().forEach(function (p) { ul.appendChild(el("li", null, [el("a", { href: telHref(p), text: p })])); });
+    if (L(c.address)) ul.appendChild(el("li", { "class": "ftr-addr", text: L(c.address) }));
+    if (L(c.hours)) ul.appendChild(el("li", { text: L(c.hours) }));
     $("#ftrContact").hidden = !ul.children.length;
-
     var so = $("#ftrSocial ul"); so.textContent = "";
-    [["Instagram", c.instagram], ["Telegram", c.telegram]].forEach(function (p) {
-      var u = safeUrl(p[1]); if (u) so.appendChild(el("li", null, [el("a", { href: u, target: "_blank", rel: "noopener", text: p[0] })]));
-    });
+    socials().forEach(function (p) { so.appendChild(el("li", null, [ext(p)])); });
     $("#ftrSocial").hidden = !so.children.length;
     var co = CFG.company || {};
     $("#legal").textContent = "© " + new Date().getFullYear() + " " + (lang === "ru" ? (co.legalNameRu || co.legalName) : co.legalName);
+    var a = $("#hdrPhone"); if (a) { a.hidden = !phones().length; if (phones()[0]) { a.href = telHref(phones()[0]); a.textContent = phones()[0]; } }
+    $$("[data-phones]").forEach(function (n) { n.textContent = ""; phones().forEach(function (p) { n.appendChild(el("a", { href: telHref(p), text: p })); }); n.hidden = !phones().length; });
   });
 
-  /* ---------- header phone ---------- */
-  onRender(function () {
-    var a = $("#hdrPhone"), c = CFG.contacts || {}, tel = telHref(c.phone);
-    if (!a) return;
-    a.hidden = !tel; if (tel) { a.href = tel; a.textContent = c.phone; }
-  });
-
-  /* ---------- contact cards (aloqa, kompaniya sahifalari) ---------- */
+  /* ---------- kontakt kartochkalari (aloqa, kompaniya sahifalari) ---------- */
   onRender(function () {
     var box = $("#contactCards"); if (!box) return;
     var c = CFG.contacts || {}, co = CFG.company || {}, short = box.getAttribute("data-mode") === "short";
     box.textContent = "";
-    function card(title, kids) { kids = kids.filter(Boolean); if (!kids.length) return; box.appendChild(el("div", { "class": "c-card" }, [el("h3", { text: title })].concat(kids))); }
-    var addr = L(c.address) + ((c.house || "").trim() ? ", " + t("ftr.house", { n: c.house.trim() }) : "");
-    var map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((c.house ? "Hamkorlik " + c.house + ", " : "Hamkorlik ko'chasi, ") + "Yangiyer, Uzbekistan");
-    card(t("c.address"), [addr ? el("p", { text: addr }) : null, addr ? el("a", { href: map, target: "_blank", rel: "noopener", text: t("c.map") + " →" }) : null]);
-    card(t("c.legal"), [el("p", { text: lang === "ru" ? (co.legalNameRu || co.legalName) : co.legalName })]);
-    if (short) return;
-    var tel = telHref(c.phone);
-    card(t("c.phone"), [tel ? el("a", { "class": "big", href: tel, text: c.phone }) : null]);
+    function card(title, kids) { kids = kids.filter(Boolean); if (kids.length) box.appendChild(el("div", { "class": "c-card" }, [el("h3", { text: title })].concat(kids))); }
+    function place(addr, q) { return [L(addr) ? el("p", { text: L(addr) }) : null, L(addr) && q ? el("a", { href: mapUrl(q), target: "_blank", rel: "noopener", text: t("m.map") + " →" }) : null]; }
+    if (!short) card(t("c.phone"), phones().map(function (p) { return el("a", { "class": "big", href: telHref(p), text: p }); }));
+    card(t("c.factory"), place(c.address, c.mapQuery));
+    card(t("c.warehouse"), place(c.warehouse, c.warehouseMapQuery));
+    if (!short) card(t("c.social"), socials().map(function (p) { return ext(p, true); }));
     card(t("c.hours"), [L(c.hours) ? el("p", { text: L(c.hours) }) : null]);
-    card(t("c.social"), [["Instagram", c.instagram], ["Telegram", c.telegram]].map(function (p) {
-      var u = safeUrl(p[1]); return u ? el("a", { href: u, target: "_blank", rel: "noopener", text: p[0] + " →" }) : null;
-    }));
+    if (!short) card(t("c.legal"), [el("p", { text: lang === "ru" ? (co.legalNameRu || co.legalName) : co.legalName })]);
+  });
+
+  /* ---------- brend tarixi ---------- */
+  onRender(function () {
+    var box = $("#timeline"); if (!box) return;
+    box.textContent = "";
+    (CFG.timeline || []).forEach(function (x) {
+      box.appendChild(el("li", null, [el("span", { "class": "tl-y", text: L(x.year) }), el("h3", { text: L(x.t) }), el("p", { text: L(x.d) })]));
+    });
   });
 
   /* ---------- stats (raqamlar) ---------- */
@@ -330,35 +347,6 @@
       }
     });
   });
-
-  /* ---------- crystal canvas ---------- */
-  (function () {
-    var cv = $("#crystals"); if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext("2d");
-    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var W, H, parts = [], mouse = { x: -999, y: -999 };
-    function size() { var r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
-    function make() { parts = []; var n = Math.min(140, Math.round(W * H / 9000)); for (var i = 0; i < n; i++) parts.push({ x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * Math.random() * 7, a: Math.random() * 6.28, va: (Math.random() - .5) * .008, vy: .15 + Math.random() * .35, vx: 0, o: .06 + Math.random() * .16, pink: Math.random() < .45 }); }
-    function draw(p) { ctx.beginPath(); for (var k = 0; k < 5; k++) { var a = p.a + k * 1.2566; ctx.lineTo(p.x + Math.cos(a) * p.r, p.y + Math.sin(a) * p.r); } ctx.closePath(); ctx.fillStyle = (p.pink ? "rgba(246,183,210," : "rgba(255,255,255,") + p.o + ")"; ctx.fill(); }
-    function frame() {
-      ctx.clearRect(0, 0, W, H);
-      parts.forEach(function (p) {
-        var dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-        if (d < 90 && d > 0) { p.vx += dx / d * .4; p.y += dy / d * 1.4; }
-        p.vx *= .93; p.x += p.vx;
-        if (!reduce) { p.y += p.vy; p.a += p.va; }
-        if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
-        if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
-        draw(p);
-      });
-      if (!reduce) requestAnimationFrame(frame);
-    }
-    size(); make(); frame();
-    addEventListener("resize", function () { size(); make(); if (reduce) frame(); });
-    var hero = cv.parentElement;
-    hero.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-    hero.addEventListener("pointerleave", function () { mouse.x = mouse.y = -999; });
-  })();
 
   /* ---------- boot (other modules register renderers before this runs) ---------- */
   document.addEventListener("DOMContentLoaded", function () { setLang(initialLang(), false); });
