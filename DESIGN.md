@@ -56,7 +56,7 @@ Sayt bitta yorug' mavzuda (dark mode yo'q). To'q bo'limlar ataylab ishlatiladi.
 Logo — tuz kristallari uyumi (guidebook). Harakatlar shu g'oyadan chiqadi, bezak uchun qo'shilmaydi.
 - **Hero:** fonda zavod videosi (vino rangli parda ostida), oldida logodagi 16 kristall sof oq rangda. Kristall shakllari o'zgartirilmaydi, ichiga video yoki rasm qo'yilmaydi, tuz yomg'iri yo'q.
 - **Tuz yo'li:** bitta kristall pastga tushadi, rangi xom tusdan magentaga o'tadi. Oyna shakli har bosqichda almashadi.
-- **Javon 2013/2026:** brend kampaniyasidagi ikki surat, surib solishtiriladi. Fon #10141B faqat shu bo'limda.
+- **Tarix:** faqat raqam va matn, rasm yo'q. 2011 to'la, 2013 ichi bo'sh kontur (joyimiz bo'sh qolgan yil), 2026 ekranda to'ladi. Fon — vino rangi.
 - **Taom tanlash:** fon navga qarab o'zgaradi: ko'k — Birinchi nav, to'q pushti — Oliy nav.
 - **Xarita:** olti burchakli kataklar (bloknotdagi naqsh). Pushti katak — Anis manzili bor viloyat.
 - Paket harakati faqat sichqoncha paket ustida turganda ishlaydi.

@@ -35,7 +35,7 @@ Header, footer va dialoglar barcha sahifalarga `assets/js/layout.js` dan qo'yila
 | `data/recipes.js` | Retseptlar (UZ / RU) |
 | `assets/js/i18n.js`, `assets/js/i18n-pages.js` | Interfeys va sahifa matnlari (UZ / RU) |
 | `assets/js/*.js` | Mantiq: til, mahsulotlar + drawer, retsept modali, forma |
-| `assets/js/live.js` | Jonli qismlar: hero'dagi tuz uyumi, tuz yo'li, 2013/2026 javoni, videolar, taom tanlash |
+| `assets/js/live.js` | Jonli qismlar: hero foni videosi, tuz yo'li, tarix yillari, videolar, taom tanlash |
 | `assets/css/style.css` | Uslublar |
 | `tools/build.py` | Matnni HTML'ga yozuvchi skript |
 | `img/` | Rasmlar (WebP) |

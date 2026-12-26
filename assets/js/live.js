@@ -1,5 +1,5 @@
 /*
- * Jonli bo'limlar: hero'dagi fon videosi, bir dona tuzning yo'li, 2013/2026 javoni,
+ * Jonli bo'limlar: hero'dagi fon videosi, bir dona tuzning yo'li, tarix yillari,
  * ustalar videolari, taom tanlash va paketning 3D burilishi.
  * «Harakatni kamaytirish» yoqilgan bo'lsa, hammasi tinch holatda ko'rinadi.
  */
@@ -63,24 +63,11 @@
     });
   })();
 
-  /* ---------- 3. Javon: 2013 va 2026 ---------- */
-  (function shelf() {
-    var box = $("#shelf"); if (!box) return;
-    var r = $("input", box), touched = false;
-    function set(v) { box.style.setProperty("--x", v + "%"); box.classList.toggle("lo", v < 16); box.classList.toggle("hi", v > 84); }
-    r.addEventListener("input", function () { touched = true; set(+r.value); });
-    set(+r.value);
-    if (calm) return;
-    var done = false;
-    seen(box, function (v) {
-      if (!v || done || touched) return; done = true;
-      var a = 92, b = 30, s = null; r.value = a; set(a);
-      requestAnimationFrame(function f(ts) {
-        if (touched) return; if (!s) s = ts;
-        var k = clamp((ts - s - 500) / 1700, 0, 1), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, x = a + (b - a) * e;
-        r.value = x; set(x); if (k < 1) requestAnimationFrame(f);
-      });
-    }, { threshold: .45 });
+  /* ---------- 3. Tarix: «2026» ekranga kelganda bo'sh konturdan to'ladi ---------- */
+  (function years() {
+    var y = $(".yr-fill"); if (!y || calm || !("IntersectionObserver" in window)) return;
+    y.classList.add("wait");
+    seen(y, function (v) { if (v) y.classList.remove("wait"); }, { threshold: .7 });
   })();
 
   /* ---------- 4. Videolar (YouTube Shorts): bosilganda oynada ochiladi ---------- */
