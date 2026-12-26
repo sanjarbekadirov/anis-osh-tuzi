@@ -9,6 +9,8 @@
  *  - "TODO:" izohli maydonlarni mijozdan olingan ma'lumot bilan to'ldiring.
  */
 window.SITE_CONFIG = {
+  // Sayt manzili. Domen olingach shu yerga yozing (https:// bilan boshlanib, / bilan tugasin) va
+  // python3 tools/build.py ni ishga tushiring. github.io turganda sayt Google'dan yashirin bo'ladi.
   siteUrl: "https://sanjarbekadirov.github.io/anis-osh-tuzi/",
 
   // TODO: Cloudflare Worker manzili (cloudflare-worker/README.md ga qarang),

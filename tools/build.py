@@ -53,14 +53,30 @@ def fill(s):
     s = re.sub(r'<[a-z0-9]+\b[^>]*\bdata-i18n-alt="([^"]+)"[^>]*>', lambda m: attr(m[0], "alt", T.get(m[1], "")), s)
     return s
 
+# Sayt manzili faqat site-config.js'dagi `siteUrl`da yoziladi; quyidagisi uni hamma joyga tarqatadi.
+site = D["cfg"].get("siteUrl") or ""
+if not re.fullmatch(r"https://[^/\s\"]+/([^\s\"]*/)?", site): sys.exit("siteUrl https:// bilan boshlanib, / bilan tugashi kerak: " + site)
+old = re.search(r'<link rel="canonical" href="([^"]+)"', open("index.html").read()).group(1)
+staging = "github.io/" in site   # sinov manzili: Google'ga ko'rsatilmaydi
+NOINDEX = '<meta name="robots" content="noindex">\n'
+def move(path, change):
+    a = open(path).read(); b = change(a)
+    if a != b: open(path, "w").write(b)
+for f in ("sitemap.xml", "robots.txt"): move(f, lambda a: a.replace(old, site))
+origin = "/".join(site.split("/")[:3])
+origins = origin if staging or "//www." in origin else origin + "," + origin.replace("//", "//www.")
+move("cloudflare-worker/wrangler.toml", lambda a: re.sub(r'(?m)^ALLOWED_ORIGIN = ".*"', f'ALLOWED_ORIGIN = "{origins}"', a))
+
 ver = time.strftime("%Y%m%d%H%M")
 for f, page in pages.items():
     s = open(f).read(); L = D["layout"][page]
     s = re.sub(r'<!--layout:(top|bottom)-->.*?<!--/layout:\1-->\n?', '', s, flags=re.S)
     s = re.sub(r'(<body data-page="[^"]+">\n)', lambda m: m[1] + "<!--layout:top-->" + L["top"] + "<!--/layout:top-->\n", s, count=1)
     s = s.replace("</main>\n", "</main>\n<!--layout:bottom-->" + L["bottom"] + "<!--/layout:bottom-->\n", 1)
-    s = re.sub(r'\?v=\d+', '?v=' + ver, fill(s))
+    s = re.sub(r'\?v=\d+', '?v=' + ver, fill(s)).replace(old, site).replace(NOINDEX, "")
+    if staging: s = s.replace('<link rel="canonical"', NOINDEX + '<link rel="canonical"', 1)
     open(f, "w").write(s)
     body = re.sub(r'<[^>]+>', ' ', re.search(r'<main.*?</main>', s, re.S)[0])
     print(f"{f:24} matn: {len(' '.join(body.split())):5} belgi")
+print("Manzil:", site, "(sinov, Google'dan yashirilgan)" if staging else "(ommaga ochiq)")
 if missing: print("TARJIMASI YO'Q:", ", ".join(sorted(missing)))

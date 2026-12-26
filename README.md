@@ -54,3 +54,10 @@ Forma arizani `TELEGRAM_PROXY_URL` ga yuboradi. Bot token frontendda yo'q. Worke
 ## Til
 
 Sahifa UZ va RU da ishlaydi. Tanlangan til brauzerda eslab qolinadi; `?lang=ru` havolasi rus tilida ochadi.
+
+## O'z domeniga o'tish
+
+1. `data/site-config.js` dagi `siteUrl` ga yangi manzilni yozing, masalan `https://domen.uz/`.
+2. `python3 tools/build.py` ni ishga tushiring. Canonical, hreflang, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt` va
+   `cloudflare-worker/wrangler.toml` dagi manzillar o'zi almashadi, `noindex` belgisi olib tashlanadi.
+3. Commit qiling. Forma ulangan bo'lsa, Worker'ni qayta deploy qiling (`cloudflare-worker/README.md`).
