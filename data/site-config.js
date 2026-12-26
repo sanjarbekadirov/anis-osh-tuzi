@@ -27,7 +27,7 @@ window.SITE_CONFIG = {
     { value: 3, suffix: "", label: { uz: "bosqich: yuvish, tozalash, yodlash", ru: "этапа: промывка, очистка, йодирование" } }
   ],
 
-  // Kompaniya sahifasidagi video. Bosh sahifa lavhalari: media/hero.mp4 va media/yo-1…4.mp4
+  // Kompaniya sahifasidagi video. Bosh sahifa lavhalari: media/zavod-keng.mp4 va media/yo-1…4.mp4
   video: {
     // Kompaniya sahifasidagi to'liq video YouTube'dan (faqat ID). Bo'sh bo'lsa, `full` fayl ishlatiladi.
     youtube: "D4JuOUuOZ3I",

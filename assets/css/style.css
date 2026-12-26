@@ -54,7 +54,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* ---------- Hero ---------- */
 .hero{background:var(--wine);color:#fff;position:relative;overflow:hidden}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:72px 88px}
 .hero .label{color:var(--blush)}
 .hero h1{font:400 clamp(48px,8vw,100px)/.95 var(--f-display);letter-spacing:-.025em;margin-top:22px}
@@ -626,9 +625,8 @@ a.tile:hover .arrow{transform:translateX(4px)}
 /* =====================================================================
    Jonli bo'limlar
    ===================================================================== */
-/* 1. Hero: tuz uyumi */
+/* 1. Hero: fonda zavod videosi, oldida logodagi tuz uyumi */
 .heap-hero{background:var(--wine);min-height:min(calc(100svh - 111px),820px);display:flex}
-.heap-hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .heap-hero .in{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-block:56px 108px}
 .heap-slot{justify-self:center;width:min(100%,480px);aspect-ratio:1/1}
 .heap-hero .hero-copy{max-width:600px;pointer-events:none}
@@ -844,7 +842,6 @@ dialog.reel-view .dlg-in{max-height:94dvh}
    Nur mahsulot yoki surat ortidan, bo'limning o'z rangida tushadi. Tugma, matn va kartochkalarga gradient berilmaydi.
    Oq matn ostiga tushadigan nur #CB3A7E yoki #2C74BD dan yorug' bo'lmasin (kontrast 4.5:1). */
 @property --glow{syntax:"<color>";inherits:true;initial-value:#3F8BD6}
-.heap-hero{background-image:radial-gradient(46% 62% at 73% 50%,rgba(196,36,110,.62),rgba(174,25,95,.22) 55%,transparent 78%),radial-gradient(40% 55% at 4% 100%,rgba(174,25,95,.28),transparent 70%)}
 .products{background-image:radial-gradient(70% 55% at 50% 58%,rgba(246,183,210,.42),transparent 72%)}
 .back{background-image:radial-gradient(42% 60% at 24% 46%,rgba(232,167,90,.2),transparent 72%)}
 .picker{background-image:radial-gradient(44% 74% at 77% 50%,var(--glow),transparent 82%)}
@@ -854,10 +851,24 @@ dialog.reel-view .dlg-in{max-height:94dvh}
 .pd-pic.oliy{background-image:radial-gradient(60% 60% at 50% 48%,#CB3A7E,transparent 80%)}
 .pd-pic.birinchi{background-image:radial-gradient(60% 60% at 50% 48%,#4C9BE6,transparent 80%)}
 @media (max-width:860px){
-  .heap-hero{background-image:radial-gradient(90% 38% at 50% 78%,rgba(196,36,110,.62),rgba(174,25,95,.22) 55%,transparent 80%)}
   .back{background-image:radial-gradient(100% 34% at 50% 26%,rgba(232,167,90,.2),transparent 75%)}
   .picker{--glow:#2C74BD;background-image:radial-gradient(95% 36% at 50% 56%,var(--glow),transparent 82%)}
   .cta-band,.partner{background-image:radial-gradient(110% 60% at 100% 0,#CB3A7E,transparent 70%),linear-gradient(160deg,var(--magenta-dk),var(--magenta) 60%)}
   .phero{background-image:radial-gradient(90% 90% at 100% 10%,rgba(196,36,110,.45),transparent 78%)}
   .ship{background-image:radial-gradient(100% 42% at 50% 28%,rgba(196,36,110,.5),transparent 78%)}
 }
+
+/* ---------- Hero foni: video ---------- */
+.heap-hero .hero-media>picture>img,.heap-hero .hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.heap-hero .hero-media video{opacity:0;transition:opacity .8s}.heap-hero .hero-media video.on{opacity:1}
+.heap-hero .hero-media::after{background:radial-gradient(46% 62% at 73% 50%,rgba(174,25,95,.42),transparent 78%),linear-gradient(90deg,rgba(42,8,22,.95),rgba(42,8,22,.86) 40%,rgba(42,8,22,.56) 72%,rgba(42,8,22,.6))}
+.hero-dune{position:absolute;left:0;bottom:-1px;width:100%;height:64px}
+.heap-slot{display:grid;place-items:center}
+.heap{width:72%;height:auto;fill:#fff}
+.heap polygon{transform-box:fill-box;transform-origin:center;animation:kristall .7s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(.15s + var(--i) * 45ms)}
+@keyframes kristall{from{opacity:0;transform:scale(.3)}}
+@media (max-width:860px){
+  .heap-hero .hero-media::after{background:radial-gradient(90% 38% at 50% 78%,rgba(174,25,95,.4),transparent 80%),linear-gradient(180deg,rgba(42,8,22,.88),rgba(42,8,22,.82) 55%,rgba(42,8,22,.56))}
+  .hero-dune{height:44px}
+}
+@media (prefers-reduced-motion:reduce){.heap polygon{animation:none}}

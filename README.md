@@ -39,7 +39,7 @@ Header, footer va dialoglar barcha sahifalarga `assets/js/layout.js` dan qo'yila
 | `assets/css/style.css` | Uslublar |
 | `tools/build.py` | Matnni HTML'ga yozuvchi skript |
 | `img/` | Rasmlar (WebP) |
-| `media/` | Zavod videosidan lavhalar: `hero.mp4` (logo kristallari ichida), `yo-1…4.mp4` (tuz yo'li) |
+| `media/` | Zavod videosidan lavhalar: `zavod-keng.mp4` va `zavod-tel.mp4` (bosh sahifa foni: kompyuter va telefon uchun), `yo-1…4.mp4` (tuz yo'li) |
 | `cloudflare-worker/` | Arizani Telegram'ga yuboruvchi proksi (alohida deploy qilinadi) |
 | `DESIGN.md` | Ranglar, shriftlar, guidebook qoidalari |
 

@@ -54,7 +54,7 @@ Sayt bitta yorug' mavzuda (dark mode yo'q). To'q bo'limlar ataylab ishlatiladi.
 
 ## Asosiy g'oya: «Bir chimdim tuz» (2026-12)
 Logo — tuz kristallari uyumi (guidebook). Harakatlar shu g'oyadan chiqadi, bezak uchun qo'shilmaydi.
-- **Hero:** kristallar yog'ilib, logodagi uyumga yig'iladi. Shakllar logodan aynan olingan, o'zgartirilmaydi. Yirik kristallar zavod videosiga oyna.
+- **Hero:** fonda zavod videosi (vino rangli parda ostida), oldida logodagi 16 kristall sof oq rangda. Kristall shakllari o'zgartirilmaydi, ichiga video yoki rasm qo'yilmaydi, tuz yomg'iri yo'q.
 - **Tuz yo'li:** bitta kristall pastga tushadi, rangi xom tusdan magentaga o'tadi. Oyna shakli har bosqichda almashadi.
 - **Javon 2013/2026:** brend kampaniyasidagi ikki surat, surib solishtiriladi. Fon #10141B faqat shu bo'limda.
 - **Taom tanlash:** fon navga qarab o'zgaradi: ko'k — Birinchi nav, to'q pushti — Oliy nav.

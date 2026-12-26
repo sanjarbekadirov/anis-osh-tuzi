@@ -1,5 +1,5 @@
 /*
- * Jonli bo'limlar: hero'dagi tuz uyumi, bir dona tuzning yo'li, 2013/2026 javoni,
+ * Jonli bo'limlar: hero'dagi fon videosi, bir dona tuzning yo'li, 2013/2026 javoni,
  * ustalar videolari, taom tanlash va paketning 3D burilishi.
  * «Harakatni kamaytirish» yoqilgan bo'lsa, hammasi tinch holatda ko'rinadi.
  */
@@ -22,93 +22,13 @@
   }
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
 
-  /* ---------- 1. Hero: tuz yog'ilib, logodagi uyumga yig'iladi ----------
-     Shakllar logodan aynan olingan (275×275 maydon). Yirik kristallar zavod videosiga oyna bo'ladi. */
-  var LOGO = [[[120,19],[133,9],[155,13],[160,38],[140,54],[119,38]],[[87,65],[105,53],[123,60],[127,75],[118,91],[94,89]],[[162,56],[179,54],[193,66],[187,89],[164,94],[153,71]],[[136,91],[144,87],[150,93],[146,101],[139,101],[136,98]],[[195,129],[204,103],[224,97],[239,108],[241,132],[218,145]],[[44,115],[54,101],[72,100],[87,114],[79,138],[53,141]],[[104,109],[110,103],[118,108],[118,114],[113,118],[106,116]],[[170,112],[172,108],[180,106],[184,112],[181,120],[173,119]],[[113,135],[146,119],[169,131],[173,156],[155,179],[121,170]],[[84,145],[91,139],[94,139],[100,144],[98,155],[88,155],[84,150]],[[182,147],[188,139],[198,141],[199,151],[191,156],[185,153]],[[10,191],[42,158],[86,165],[87,210],[60,229],[28,224]],[[198,168],[239,160],[260,180],[261,209],[234,231],[200,211]],[[102,188],[109,181],[120,187],[120,196],[112,201],[104,199]],[[163,191],[173,181],[185,189],[185,199],[178,205],[166,203]],[[115,218],[144,205],[171,228],[163,265],[123,265],[108,244]]];
-
-  (function heap() {
-    var cv = $("#heap"), slot = $(".heap-slot"); if (!cv || !slot || !cv.getContext) return;
-    var hero = cv.parentElement, c = cv.getContext("2d");
-    var W = 0, H = 0, S = 1, ox = 0, oy = 0, K = [], G = [], pile, STEP = 4, m = { x: -999, y: -999 }, t0 = 0, on = false, raf = 0;
-    var poster = new Image(); poster.src = "img/hero.webp"; poster.onload = function () { if (calm) draw(1e6); };
-    var vid = null;
-    if (!calm && !saver) { vid = clip("media/hero.mp4", null); vid.preload = "auto"; }
-
-    function floor(x) { // boshlang'ich qumtepa: chetlarda past, uyum ostida balandroq
-      var cx = ox + 137 * S, d = (x - cx) / (190 * S);
-      return 12 + 8 * Math.sin(x / 90) + 5 * Math.sin(x / 37 + 1) + 34 * Math.exp(-d * d);
-    }
-    function size() {
-      var r = hero.getBoundingClientRect(), q = slot.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
-      if (Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1) return;
-      W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0);
-      S = Math.min(q.width, q.height) / 275; ox = q.left - r.left + (q.width - 275 * S) / 2; oy = q.top - r.top + (q.height - 275 * S) / 2;
-      pile = new Float32Array(Math.ceil(W / STEP) + 2); for (var i = 0; i < pile.length; i++) pile[i] = floor(i * STEP) + Math.random() * 1.6;
-      build(K.length > 0); if (calm) draw(1e6);
-    }
-    function build(settled) {
-      if (!settled) t0 = performance.now();
-      K = LOGO.map(function (p, i) {
-        var cx = 0, cy = 0; p.forEach(function (q) { cx += q[0] / p.length; cy += q[1] / p.length; });
-        var tx = ox + cx * S, ty = oy + cy * S, still = calm || settled;
-        return { p: p.map(function (q) { return [(q[0] - cx) * S, (q[1] - cy) * S]; }), big: Math.max.apply(0, p.map(function (q) { return q[0]; })) - Math.min.apply(0, p.map(function (q) { return q[0]; })) > 30, tx: tx, ty: ty,
-          x: still ? tx : ox + (Math.random() * 330 - 28) * S, y: still ? ty : -60 - Math.random() * 160, vx: 0, vy: 0, a: still ? 0 : Math.random() * 6 - 3, w: (275 - cy) * 4.4 + Math.random() * 180 };
-      });
-    }
-    function grain(x, y, v) { if (G.length < 520) G.push({ x: x, y: y, vx: (Math.random() - .5) * 1.5, vy: v || Math.random(), r: 1 + Math.random() * 2.3, a: Math.random() * 6 }); }
-    function penta(x, y, r, a) { c.beginPath(); for (var k = 0; k < 5; k++) c.lineTo(x + Math.cos(a + k * 1.2566) * r, y + Math.sin(a + k * 1.2566) * r); c.closePath(); c.fill(); }
-    function path(k) { var ca = Math.cos(k.a), sa = Math.sin(k.a); c.beginPath(); k.p.forEach(function (q) { c.lineTo(k.x + q[0] * ca - q[1] * sa, k.y + q[0] * sa + q[1] * ca); }); c.closePath(); }
-
-    function draw(time) {
-      c.clearRect(0, 0, W, H);
-      c.fillStyle = "#fff";
-      for (var i = G.length - 1; i >= 0; i--) {
-        var g = G[i]; g.vy += .17; g.x += g.vx; g.y += g.vy; g.a += .09;
-        var n = Math.round(g.x / STEP);
-        if (n < 0 || n >= pile.length) { G.splice(i, 1); continue; }
-        if (g.y >= H - pile[n]) {
-          for (var q = 0; q < 8; q++) { if (n > 0 && pile[n] - pile[n - 1] > 2.2) n--; else if (n < pile.length - 1 && pile[n] - pile[n + 1] > 2.2) n++; }
-          pile[n] = Math.min(floor(n * STEP) + 46, pile[n] + g.r * .8); G.splice(i, 1); continue;
-        }
-        penta(g.x, g.y, g.r, g.a);
-      }
-      c.beginPath(); c.moveTo(0, H + 1); for (var j = 0; j < pile.length; j++) c.lineTo(j * STEP, H - pile[j]); c.lineTo(W, H + 1); c.closePath(); c.fill();
-
-      var ready = vid && vid.readyState >= 2, src = ready ? vid : (poster.complete && poster.naturalWidth ? poster : null);
-      var fade = clamp((time - 2300) / 1200, 0, 1);
-      K.forEach(function (k) {
-        path(k); c.fillStyle = "#fff"; c.fill();
-        if (k.big && src && fade > 0) {
-          c.save(); path(k); c.clip(); c.globalAlpha = fade; c.drawImage(src, ox - 4 * S, oy - 4 * S, 283 * S, 283 * S); c.restore();
-        }
-      });
-    }
-    function frame(now) {
-      raf = 0; if (!on) return;
-      var time = now - t0;
-      if (Math.random() < (time < 2600 ? .8 : .1)) grain(ox + Math.random() * 275 * S, -8);
-      K.forEach(function (k) {
-        if (time < k.w) return;
-        var dx = k.x - m.x, dy = k.y - m.y, d = Math.hypot(dx, dy), R = 78;
-        k.vx += (k.tx - k.x) * .026; k.vy += (k.ty - k.y) * .026;
-        if (d < R && d > 0) { var f = (1 - d / R) * 2.6; k.vx += dx / d * f; k.vy += dy / d * f; }
-        k.vx *= .84; k.vy *= .84; k.x += k.vx; k.y += k.vy; k.a *= .95;
-      });
-      draw(time); raf = requestAnimationFrame(frame);
-    }
-    function start() { if (!raf && on && !calm) raf = requestAnimationFrame(frame); }
-
-    size(); build(false);
-    if ("ResizeObserver" in window) new ResizeObserver(size).observe(hero); else addEventListener("resize", size);
-    A.onRender(function () { requestAnimationFrame(size); });
-    if (calm) { draw(1e6); return; }
-    seen(hero, function (v) { on = v; if (vid) { if (v) play(vid); else vid.pause(); } start(); });
-    hero.addEventListener("pointermove", function (e) {
-      var r = hero.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top;
-      if (e.pointerType !== "touch") { grain(m.x, m.y); if (Math.random() < .6) grain(m.x + Math.random() * 12 - 6, m.y); }
-    });
-    hero.addEventListener("pointerdown", function (e) { if (e.target.closest("a,button")) return; var r = hero.getBoundingClientRect(); for (var i = 0; i < 26; i++) grain(e.clientX - r.left + Math.random() * 40 - 20, e.clientY - r.top - Math.random() * 26, .5); });
-    hero.addEventListener("pointerleave", function () { m.x = m.y = -999; });
+  /* ---------- 1. Hero: fondagi zavod videosi. Video kelguncha (yoki u o'chiq bo'lsa) rasm turadi ---------- */
+  (function heroVideo() {
+    var box = $(".hero-media"); if (!box || calm || saver) return;
+    var v = clip(matchMedia("(max-width: 860px)").matches ? "media/zavod-tel.mp4" : "media/zavod-keng.mp4", null);
+    v.addEventListener("playing", function () { v.classList.add("on"); });
+    box.appendChild(v);
+    seen(box, function (x) { if (x) play(v); else v.pause(); });
   })();
 
   /* ---------- 2. Bir dona tuzning yo'li: pastga surganda bosqichlar almashadi ---------- */
