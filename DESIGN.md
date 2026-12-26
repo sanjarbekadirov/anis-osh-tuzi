@@ -62,3 +62,9 @@ Logo — tuz kristallari uyumi (guidebook). Harakatlar shu g'oyadan chiqadi, bez
 - Paket harakati faqat sichqoncha paket ustida turganda ishlaydi.
 - «Harakatni kamaytirish» rejimida hammasi tinch holatda ko'rinadi.
 - O'zbekcha belgilar: o‘ g‘ (‘) va tutuq (’). To'g'ri apostrof (') ishlatilmaydi.
+
+## Yumshoq nur (2026-12)
+Fonlarda faqat bitta gradient turi bor: mahsulot yoki surat ortidan, bo'limning o'z rangida tushadigan nur.
+- Pushti va ko'k bitta fonda aralashmaydi: ko'k — Birinchi nav, pushti — Oliy nav.
+- Tugma, sarlavha va kartochkalarga gradient berilmaydi.
+- Oq matn ostidagi nur #CB3A7E yoki #2C74BD dan yorug' bo'lmaydi (kontrast 4.5:1).
