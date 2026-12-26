@@ -20,7 +20,7 @@ window.SITE_CONFIG = {
   // Bo'sh massiv ([]) bo'lsa, raqamlar bloki ko'rinmaydi. `value` — raqam, `suffix` — undan keyingi belgi.
   // Tasdiqlansa qo'shish mumkin: yillik ishlab chiqarish (t), yetkazib beriladigan viloyatlar, dilerlar soni.
   stats: [
-    { value: 20, suffix: "", label: { uz: "yillik tajriba", ru: "лет опыта" } },
+    { value: 20, suffix: "+", label: { uz: "yillik tajriba", ru: "лет опыта" } },
     { value: 4, suffix: "", label: { uz: "mamlakat dasturxonida: O‘zbekiston, Tojikiston, Qirg‘iziston, Afg‘oniston", ru: "страны: Узбекистан, Таджикистан, Кыргызстан, Афганистан" } },
     { value: 3, suffix: "", label: { uz: "bosqich: yuvish, tozalash, yodlash", ru: "этапа: промывка, очистка, йодирование" } }
   ],
@@ -73,7 +73,7 @@ window.SITE_CONFIG = {
   timeline: [
     { year: "2011", t: { uz: "Bozorga chiqdik", ru: "Вышли на рынок" }, d: { uz: "Anis osh tuzi ilk bor do‘kon javonlarida.", ru: "Соль Anis впервые на полках магазинов." } },
     { year: "2013", t: { uz: "Tanaffus", ru: "Пауза" }, d: { uz: "Ishlab chiqarish to‘xtadi. Javondagi joyimiz bo‘sh qoldi.", ru: "Производство остановилось. Наше место на полке опустело." } },
-    { year: "2026", t: { uz: "Qaytdik", ru: "Вернулись" }, d: { uz: "Germaniya va Turkiya texnologiyalari, yangi qadoq. Tuz esa o‘sha-o‘sha.", ru: "Технологии Германии и Турции, новая упаковка. А соль всё та же." } },
+    { year: "2026", t: { uz: "Qaytdik", ru: "Вернулись" }, d: { uz: "Germaniya va Turkiya texnologiyalari, yangi qadoq. Tuz esa o‘sha-⁠o‘sha.", ru: "Технологии Германии и Турции, новая упаковка. А соль всё та же." } },
     { year: { uz: "Okt. 2026", ru: "Окт. 2026" }, t: { uz: "Halol sertifikati", ru: "Сертификат халяль" }, d: { uz: "UK Certification & Inspection tomonidan berildi.", ru: "Выдан UK Certification & Inspection." } },
     { year: { uz: "Noy. 2026", ru: "Ноя. 2026" }, t: { uz: "Chegaradan oshdik", ru: "Вышли за границу" }, d: { uz: "Tojikiston, Qirg‘iziston va Afg‘oniston dasturxonlarida.", ru: "На столах Таджикистана, Кыргызстана и Афганистана." } }
   ],
